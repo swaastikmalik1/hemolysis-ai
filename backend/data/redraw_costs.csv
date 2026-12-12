@@ -1,0 +1,5 @@
+ENCOUNTER_TYPE,REDRAW_COST
+Inpatient,357.15
+Outpatient,337.05
+Intensive Care,162.18
+Emergency,600

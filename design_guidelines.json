@@ -1,0 +1,264 @@
+{
+  "project_name": "HemoGuard AI",
+  "subtitle": "AI-Based Hemolysis Detection and Blood Sample Quality Assessment",
+  "archetype": "Modern Clinical Laboratory Software & Apple-Style Healthcare Analytics (Swiss Precision & Minimalist Luxury)",
+  "design_intent": "Deliver a pristine, calm, and mathematically rigorous clinical lab dashboard for a CSE Major Academic Project. Balances Apple-grade spatial elegance with high-density scientific diagnostics: sterile white and subtle slate surfaces, crisp charcoal typography, and surgical arterial crimson accents denoting hemolysis risk zones.",
+  "avoid_anti_patterns": [
+    "No cartoonish medical illustrations or generic clipart",
+    "No oversized emojis (e.g., no 🤖🧠💉 in headings)",
+    "No full-screen gradients or purple/neon AI slop",
+    "No cluttered multi-colored alert boxes; use disciplined neutral cards with 1px borders and targeted status pips",
+    "No transparent dropdown or navigation backgrounds"
+  ],
+  "theme_and_colors": {
+    "theme_preference": "Light clinical lab theme as primary default with seamless dark clinical contrast option",
+    "background_palette": {
+      "app_canvas": "#F8FAFC",
+      "card_surface": "#FFFFFF",
+      "card_surface_hover": "#F1F5F9",
+      "sidebar_background": "#FFFFFF",
+      "topbar_background": "rgba(255, 255, 255, 0.92)",
+      "dark_app_canvas": "#0B0F17",
+      "dark_card_surface": "#131A26",
+      "dark_card_border": "#1E293B"
+    },
+    "typography_colors": {
+      "primary_text": "#0F172A",
+      "secondary_text": "#475569",
+      "muted_text": "#64748B",
+      "caption_text": "#94A3B8"
+    },
+    "brand_and_accent_colors": {
+      "hemolysis_crimson": "#E11D48",
+      "hemolysis_crimson_deep": "#BE123C",
+      "hemolysis_crimson_light": "#FFF1F2",
+      "hemolysis_crimson_border": "#FECDD3",
+      "clinical_navy_primary": "#0F172A",
+      "clinical_blue_subtle": "#0284C7",
+      "clinical_blue_tint": "#F0F9FF"
+    },
+    "quality_tier_status_colors": {
+      "optimal_normal": {
+        "label": "Optimal / Non-Hemolyzed (HI < 15 mg/dL)",
+        "solid": "#059669",
+        "bg": "#ECFDF5",
+        "border": "#A7F3D0"
+      },
+      "slight_borderline": {
+        "label": "Slight Hemolysis (HI 15 - 50 mg/dL)",
+        "solid": "#D97706",
+        "bg": "#FFFBEB",
+        "border": "#FDE68A"
+      },
+      "moderate_hemolysis": {
+        "label": "Moderate Hemolysis (HI 50 - 150 mg/dL)",
+        "solid": "#EA580C",
+        "bg": "#FFF7ED",
+        "border": "#FED7AA"
+      },
+      "frank_severe": {
+        "label": "Gross / Frank Hemolysis (HI > 150 mg/dL - Reject)",
+        "solid": "#DC2626",
+        "bg": "#FEF2F2",
+        "border": "#FECACA"
+      },
+      "lipemic_icteric": {
+        "label": "Interfering Matrix (Icteric / Lipemic)",
+        "solid": "#7C3AED",
+        "bg": "#F5F3FF",
+        "border": "#DDD6FE"
+      }
+    },
+    "border_and_dividers": "#E2E8F0"
+  },
+  "typography": {
+    "font_pairing": {
+      "display_and_headings": "Outfit, system-ui, -apple-system, sans-serif",
+      "body_and_ui": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+      "scientific_and_codes": "'JetBrains Mono', 'SF Mono', Consolas, Menlo, monospace"
+    },
+    "scale_hierarchy": {
+      "h1_hero": "text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900",
+      "h2_section": "text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900",
+      "h3_subsection": "text-lg sm:text-xl font-medium tracking-tight text-slate-900",
+      "h4_card_title": "text-sm sm:text-base font-medium text-slate-800",
+      "body": "text-sm text-slate-600 leading-relaxed",
+      "scientific_mono_badge": "font-mono text-xs tracking-tight text-slate-700 font-medium",
+      "eyebrow_label": "text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400"
+    }
+  },
+  "layout_and_navigation": {
+    "sidebar": {
+      "collapsible": true,
+      "default_width": "w-64",
+      "collapsed_width": "w-20",
+      "logo_spec": "Abstract laboratory blood-drop intersecting a centrifuge ring (inline SVG with Crimson #E11D48 and Navy #0F172A)",
+      "modules": [
+        { "id": "overview", "label": "Overview Dashboard", "icon": "LayoutDashboard" },
+        { "id": "prediction", "label": "Hemolysis Prediction", "icon": "Droplets" },
+        { "id": "quality", "label": "Sample Quality (Pre-Analytical)", "icon": "ShieldCheck" },
+        { "id": "batch", "label": "Batch CSV Analysis", "icon": "FileSpreadsheet" },
+        { "id": "analytics", "label": "Clinical Analytics", "icon": "LineChart" },
+        { "id": "xai", "label": "Explainable AI (SHAP)", "icon": "Sparkles" },
+        { "id": "dataset", "label": "Dataset Explorer", "icon": "Database" },
+        { "id": "history", "label": "Prediction History", "icon": "History" },
+        { "id": "reports", "label": "Quality Reports (PDF)", "icon": "FileText" },
+        { "id": "model_info", "label": "Model Metrics & Curves", "icon": "Cpu" },
+        { "id": "settings", "label": "Lab & Threshold Settings", "icon": "SlidersHorizontal" },
+        { "id": "about", "label": "About Major Project", "icon": "GraduationCap" }
+      ]
+    },
+    "topbar": {
+      "height": "h-16",
+      "surface": "backdrop-blur-md bg-white/90 border-b border-slate-200/80 sticky top-0 z-40 px-6 flex items-center justify-between",
+      "elements": [
+        "Module breadcrumb (e.g. 'HemoGuard AI / Hemolysis Prediction')",
+        "Universal search input for Sample ID, Tube Barcode, or Patient Encounter",
+        "System status pill: 'Inference Engine v2.4: Online (94.2% ROC-AUC)' with soft emerald blinking dot",
+        "Academic CSE Major Project Badge ('Academic Research Demo')",
+        "Live formatted lab timestamp (e.g. '24 Oct 2026, 14:32:08 UTC')",
+        "User profile menu with Google sign-in trigger & Clerk modal/card routing"
+      ]
+    },
+    "disclaimer_banner": {
+      "style": "bg-slate-100 border-b border-slate-200 text-slate-600 px-6 py-2 text-xs flex items-center justify-between",
+      "message": "Academic Research Prototype — Trained on synthetic & benchmark pre-analytical blood cohort data. Not validated as primary diagnostic medical software."
+    }
+  },
+  "component_specifications": {
+    "kpi_cards": {
+      "structure": "Grid of 4 or 5 KPI metric cards with 1px border, subtle shadow-sm, mini delta badge, and Recharts sparkline or mini progress bar",
+      "metrics": [
+        { "key": "total_samples", "title": "Total Samples Assessed", "value": "12,840", "change": "+14.2% this week" },
+        { "key": "hemolysis_rate", "title": "Detected Hemolysis Rate", "value": "4.8%", "change": "-1.3% baseline target" },
+        { "key": "recollection_prevented", "title": "Recollections Prevented", "value": "426", "change": "$18,450 saved" },
+        { "key": "avg_turnaround", "title": "AI Assessment Latency", "value": "42 ms", "change": "Real-time edge" },
+        { "key": "high_risk_flagged", "title": "High Risk Reject Flags", "value": "89 samples", "change": "Immediate redraw" }
+      ]
+    },
+    "risk_gauge_component": {
+      "type": "Custom SVG semi-circle speedometer / arc gauge with calibrated risk zones (0-15: Normal Green, 15-50: Borderline Amber, 50-150: Moderate Orange, 150-500: Severe Crimson)",
+      "features": [
+        "Predicted Hemolysis Index (HI mg/dL)",
+        "Probability confidence level (e.g., 96.4% confident)",
+        "Categorical status badge: Normal / Slight / Moderate / Frank",
+        "Predicted Recollection Necessity (Yes / No / Re-centrifuge test)"
+      ]
+    },
+    "shap_explainable_ai_panel": {
+      "type": "Explainable AI visualizer showing model reasoning for each prediction",
+      "subcomponents": [
+        "SHAP Waterfall Chart: Baseline E[f(x)] moving through positive/negative feature pushes to final risk probability",
+        "Feature Importance Bar Chart: Transit Time (hrs), Centrifuge RPM, Centrifuge Temp (°C), Needle Gauge (21G vs 25G), Tourniquet Time (sec), Tube Inversion Count",
+        "Feature Attribution Table: Feature name, observed lab value, SHAP contribution (+/- impact on hemolysis risk)"
+      ]
+    },
+    "ai_summary_and_rule_guidance": {
+      "ai_summary_card": {
+        "badge": "AI-Generated Specimen Synthesis",
+        "visual_style": "Card with subtle slate-50 background, 1px slate-200 border, sparkles icon, and structured bulleted diagnostic rationale"
+      },
+      "rule_guidance_card": {
+        "badge": "Clinical Laboratory SOP Guidance (CLSI H56-A / GP44-A4)",
+        "visual_style": "Deterministic recommendations: 'Reject specimen', 'Request redraw with 21G Vacutainer', 'Check centrifuge balance and temperature'"
+      }
+    },
+    "batch_csv_analyzer": {
+      "features": [
+        "Drag-and-drop CSV upload zone with file size & format validation",
+        "Sample CSV template download button (pre-filled with valid and faulty test samples)",
+        "Live parsing validation table with row-by-row risk classification and badge pills",
+        "Batch summary stats: Total rows, Valid, Hemolyzed count, Recollection candidates",
+        "Export analyzed results to CSV button"
+      ]
+    },
+    "model_metrics_section": {
+      "visuals": [
+        "Interactive Confusion Matrix (True Positive, True Negative, False Positive, False Negative counts)",
+        "ROC-AUC Curve chart (Recharts Area/Line chart with AUC 0.942)",
+        "Precision-Recall Curve (PR-AUC 0.918)",
+        "Algorithm Comparison Table: XGBoost Classifier (Champion, 94.2% Acc) vs LightGBM (93.8%) vs Random Forest (91.5%) vs Logistic Baseline (82.1%)",
+        "Calibration Curve / Reliability Diagram"
+      ]
+    },
+    "pdf_report_generator": {
+      "format": "Clean scientific specimen release memo with laboratory header, barcode, patient/specimen metadata, prediction confidence gauge, SHAP factors, and technologist review sign-off block with downloadable/printable preview"
+    }
+  },
+  "curated_media_assets": {
+    "laboratory_visuals": [
+      {
+        "url": "https://images.unsplash.com/photo-1606206591513-adbfbdd7a177?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwyfHxsYWJvcmF0b3J5JTIwYmxvb2QlMjB0ZXN0fGVufDB8fHx8MTc5NzA2OTgzNXww&ixlib=rb-4.1.0&q=85",
+        "description": "Rows of medical blood collection tubes with colorful caps in laboratory rack",
+        "placement": "About Project background banner or Empty state illustration in Dataset Explorer"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1639772823849-6efbd173043c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwxfHxsYWJvcmF0b3J5JTIwYmxvb2QlMjB0ZXN0fGVufDB8fHx8MTc5NzA2OTgzNXww&ixlib=rb-4.1.0&q=85",
+        "description": "A gloved laboratory scientist holding an EDTA blood test tube",
+        "placement": "Overview header hero accent or Phlebotomy guidelines section"
+      }
+    ]
+  },
+  "testing_attributes_strategy": {
+    "rule": "Every interactive element, tab, input, button, and vital metric card MUST include a data-testid attribute in kebab-case format.",
+    "core_testids": [
+      "sidebar-nav-overview",
+      "sidebar-nav-prediction",
+      "sidebar-nav-quality",
+      "sidebar-nav-batch",
+      "sidebar-nav-analytics",
+      "sidebar-nav-xai",
+      "sidebar-nav-dataset",
+      "sidebar-nav-history",
+      "sidebar-nav-reports",
+      "sidebar-nav-model-info",
+      "sidebar-nav-settings",
+      "sidebar-nav-about",
+      "kpi-total-samples",
+      "kpi-hemolysis-rate",
+      "kpi-recollections-prevented",
+      "kpi-turnaround-time",
+      "prediction-form-submit-btn",
+      "prediction-form-reset-btn",
+      "prediction-input-sample-id",
+      "prediction-input-needle-gauge",
+      "prediction-input-centrifuge-speed",
+      "prediction-input-centrifuge-time",
+      "prediction-input-transit-hours",
+      "prediction-input-tourniquet-seconds",
+      "prediction-input-temperature",
+      "risk-gauge-container",
+      "ai-summary-panel",
+      "rule-guidance-panel",
+      "csv-dropzone-input",
+      "csv-template-download-btn",
+      "csv-run-batch-btn",
+      "export-csv-results-btn",
+      "pdf-generate-btn",
+      "pdf-preview-modal",
+      "auth-google-signin-btn",
+      "global-search-input"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "1. Keep all new and existing components in .js or .jsx format (do not use .tsx as this is a CRA JavaScript project).",
+    "2. Implement a responsive Collapsible Sidebar that supports all 12 modules seamlessly with clean URL tab routing or React state.",
+    "3. Use pre-built shadcn components from src/components/ui/ (Dialog, Card, Table, Select, Input, Badge, Tabs, Progress, Tooltip, Sonner toasts). Customize their styles with Tailwind to match the Apple clinical lab aesthetic.",
+    "4. Ensure headers, dialogs, and dropdown menus ALWAYS have opaque or semi-opaque backgrounds with backdrop-blur (e.g. `bg-white/95 backdrop-blur-md` or solid `bg-white`); NEVER use transparent backgrounds.",
+    "5. Use Recharts for all clinical analytics: Donut charts for Hemolysis Severity breakdown, Line charts for 30-day Hemolysis vs Recollection trends, Bar charts for Root Cause Attribution (Needle Gauge, Centrifugation, Transit Delays), and custom bars for SHAP feature contributions.",
+    "6. Include mock data generators for pre-analytical factors: Needle gauges (19G to 25G), Centrifuge RPM (1000 to 4500 RPM), Transit Duration (0.2 to 12 hours), Storage Temp (2°C to 38°C), Tourniquet time (15s to 180s), Tube types (Serum Gel, EDTA, Lithium Heparin, Sodium Citrate).",
+    "7. Include a realistic interactive single-sample predictor form with instant evaluation: calculates Hemolysis Index, Risk Category, SHAP waterfall impact, AI synthesis text, and actionable Phlebotomy SOP steps.",
+    "8. Add a robust Batch CSV upload feature that parses CSV files, validates headers, runs inference, displays colored badges, and allows downloading the processed report.",
+    "9. Provide a printable/downloadable Laboratory Quality PDF report preview modal with hospital/lab letterhead, barcodes, specimen timestamps, and digital technologist sign-off.",
+    "10. Wire up Google sign-in UI (Clerk-hosted modal or card view at /sign-in) and topbar profile indicator."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Avoid the generic 'AI slop' aesthetic: do not use neon gradients, purple cards, or centered hero templates.",
+    "Depth through precision: use crisp 1px borders (border-slate-200), subtle inner highlights, and soft neutral shadows (shadow-sm).",
+    "No universal transition (never `transition: all`). Apply transitions explicitly to opacity, transform, or border-color to prevent layout jitter.",
+    "Do NOT center align the entire app container. Do not add `.App { text-align: center; }`.",
+    "Never use AI assistant emoji characters like 🤖🧠💭💡🔮🎯 for icons. Use Lucide icons exclusively.",
+    "Ensure every interactive element has active, hover, and focus states with clear accessible contrast (minimum 4.5:1 for body text).",
+    "Use sonner for toast notifications (e.g., sample saved, CSV parsed, report exported)."
+  ]
+}

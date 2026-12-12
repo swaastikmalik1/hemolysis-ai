@@ -1,0 +1,5 @@
+Feature,Category,Average_Predicted_Risk_%
+ENCOUNTER_TYPE,Emergency,30.553
+ENCOUNTER_TYPE,Outpatient,27.384
+ENCOUNTER_TYPE,Inpatient,21.963
+ENCOUNTER_TYPE,Intensive Care,20.266

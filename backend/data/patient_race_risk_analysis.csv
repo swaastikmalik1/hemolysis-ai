@@ -1,0 +1,11 @@
+Feature,Category,Average_Predicted_Risk_%
+PATIENT_RACE,American Indian,25.087
+PATIENT_RACE,Black,24.59
+PATIENT_RACE,Native Hawaiian / Other Pacific Islander,23.328
+PATIENT_RACE,Asian,21.313
+PATIENT_RACE,Some other race,21.272
+PATIENT_RACE,Unknown,21.198
+PATIENT_RACE,Patient Declined,20.909
+PATIENT_RACE,White / Unknown,20.808
+PATIENT_RACE,White,20.433
+PATIENT_RACE,Caucasian,16.592

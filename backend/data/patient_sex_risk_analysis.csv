@@ -1,0 +1,4 @@
+Feature,Category,Average_Predicted_Risk_%
+PATIENT_SEX,Male,23.17
+PATIENT_SEX,Unknown,22.19
+PATIENT_SEX,Female,21.031
