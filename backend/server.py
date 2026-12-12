@@ -15,7 +15,7 @@ from starlette.middleware.cors import CORSMiddleware  # noqa: E402
 
 from clerk_auth import clerk_router  # noqa: E402
 from core.db import client, ensure_indexes  # noqa: E402
-from routes import analytics, batch, datasets, predictions, reports, system  # noqa: E402
+from routes import analytics, batch, datasets, predictions, recollect, reports, system  # noqa: E402
 from services.model_registry import registry  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
@@ -24,7 +24,7 @@ logger = logging.getLogger("hemoguard")
 app = FastAPI(title="HemoGuard AI API", version="1.0.0")
 app.include_router(clerk_router)
 app.include_router(system.public)
-for r in (system.router, predictions.router, batch.router, analytics.router, datasets.router, reports.router):
+for r in (system.router, predictions.router, batch.router, analytics.router, datasets.router, reports.router, recollect.router):
     app.include_router(r)
 
 app.add_middleware(

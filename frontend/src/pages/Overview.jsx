@@ -45,7 +45,6 @@ export default function Overview() {
       <PageHeader
         eyebrow="Overview"
         title="Laboratory quality overview"
-        description="All metrics below are computed from the prediction records saved in this workspace. No live hospital statistics are shown."
         actions={<Button variant="outline" className="rounded-full" onClick={reload} data-testid="overview-refresh-btn"><RefreshCcw className="mr-2 h-4 w-4" />Refresh</Button>}
       />
       {empty ? (

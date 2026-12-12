@@ -6,7 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import AppLayout from "@/layouts/AppLayout";
 import AuthPage from "@/pages/AuthPage";
 import Overview from "@/pages/Overview";
-import HemolysisPrediction from "@/pages/HemolysisPrediction";
+import ReCollect from "@/pages/ReCollect";
 import QualityAssessment from "@/pages/QualityAssessment";
 import BatchAnalysis from "@/pages/BatchAnalysis";
 import ExplainableAI from "@/pages/ExplainableAI";
@@ -22,7 +22,7 @@ function App() {
             <Route path="/sign-up/*" element={<AuthPage><SignUp routing="path" path="/sign-up" signInUrl="/sign-in" /></AuthPage>} />
             <Route element={<AppLayout />}>
               <Route path="/" element={<Overview />} />
-              <Route path="/predict" element={<HemolysisPrediction />} />
+              <Route path="/predict" element={<ReCollect />} />
               <Route path="/quality" element={<QualityAssessment />} />
               <Route path="/batch" element={<BatchAnalysis />} />
               <Route path="/xai" element={<ExplainableAI />} />

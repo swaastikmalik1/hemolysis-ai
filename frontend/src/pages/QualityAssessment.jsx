@@ -20,7 +20,6 @@ export default function QualityAssessment() {
         formTitle="Collection & handling parameters"
         formSubtitle="Inputs match pre_analytical_model.py (9 features). Categories come from the training dataset."
         submitLabel="Assess sample quality"
-        notice="This model was trained on simulated data (SYNTHETIC_NOT_CLINICAL). It cannot confirm hemolysis without a laboratory hemolysis index or validated measurement."
       />
     </>
   );

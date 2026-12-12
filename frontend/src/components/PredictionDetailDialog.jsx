@@ -84,7 +84,6 @@ const Body = ({ id, onChanged, onDeleted }) => {
         <div><div className="eyebrow mb-2">SHAP explanation</div><ShapWaterfall explanation={data.explanation} /></div>
       ) : <Notice>Batch predictions store probabilities only; SHAP explanations are computed for individual predictions.</Notice>}
       <Observations items={data.observations || []} modelType={data.model_type} />
-      <Notice>{data.recommendation}</Notice>
       {data.model_type === "pre_analytical" && data.source === "single" && <AiSummary prediction={data} enabled />}
       <div className="rounded-xl border border-slate-200 p-5">
         <div className="eyebrow mb-3">Review notes</div>

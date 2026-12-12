@@ -1,0 +1,173 @@
+ORDERABLE,HI_REDRAW_THRESHOLD
+Basic Met Plas,250
+Magnesium,1000
+Phos Plas,500
+Comp Met Plas,250
+Uric Acid,1000
+LD,100
+Hep FuncPnlP,100
+Lipid Panel,500
+Thyroid Cascade,1000
+Lactate,1000
+Vit D 25 OH,600
+NT- Pro BNP,1000
+Ferritin,100
+C Reactive Protein,1000
+TSH,1000
+Vancomycin Tr,500
+T4 Free,1000
+Iron Profile,60
+Lipase,1000
+CK Totl,1000
+Renal Pnl Plas,250
+Vit B12,1000
+PTH Intact,1000
+Ethanol,1000
+CS Glucose,1000
+IgG,1000
+CS Comp Met P,250
+IgA,1000
+HepC Ab,1000
+Bili Direct,100
+BUN Pre Dialysis,1000
+IgM,1000
+Gamma GT,1000
+Hapt,1000
+Folate,60
+BUN Post Dialysis,1000
+Trig,500
+Potassium Plas,250
+hCG Beta Quan,1000
+Creatinine,1000
+CA 19-9,1000
+Vancomycin Rnd,500
+Ammonia,500
+"Cholesterol, LDL, direct",500
+RF Qn,300
+Lidocaine,1000
+Aldolase,50
+Amylase,1000
+Comp C4,500
+Comp C3,1000
+Methotrexate,1000
+Estradiol,1000
+Prealbumin,1000
+Cortisol,500
+Testosterone,600
+"Protein, Body Fluid",1000
+"LDH, Body Fluid",100
+ACTH,400
+"Glucose, Body Fluid",1000
+C-Peptide,300
+IgE,100
+GTT 50g Scrn,1000
+Insulin,250
+Valproic Acid,500
+BetaOH Butyrate,1000
+HS CRP,1000
+Acetaminophen Level,800
+Albumin,1000
+DHEA Sulfate,500
+Digoxin,1000
+Homocysteine,100
+"Amylase, Body Fluid",1000
+Progesterone,1000
+"Albumin, Body Fluid",1000
+Prolactin,1000
+Salicylate,800
+CS Basic Met P,250
+ACE,250
+Basic Met Ser,250
+Calcium,1000
+"Creatinine, Body Fluid",1000
+IG Profile,1000
+Sodium,1000
+Cortisol 60 Min,500
+Cortisol 30 Min,500
+Cortisol 0 Min,500
+Lithium,1000
+hCG Beta Quan New (BJH),1000
+Bili Totl,1000
+Potassium WB,250
+Carbamazepine,1000
+"Bilirubin Total, Body Fluid",1000
+Phenytoin,1000
+Gentamicin Rnd,1000
+"Cholesterol, total",1000
+"Triglycerides, Body Fluid",500
+ALT,250
+AST,250
+Glucose,1000
+Gentamicin Tr,1000
+Protein Plas,1000
+Comp Met Ser,250
+GTT Fast 100g,1000
+GTT 2H 100g,1000
+GTT 1H 100g,1000
+GTT 3H 100g,1000
+Beta CrossLaps,1000
+Osteocalcin,1000
+Gentamicin Pk,1000
+Theophylline,1000
+Phenobarbital,1000
+"Lipase, Body Fluid",1000
+Iron,250
+"Cholesterol, Pleural Fluid",1000
+Alk Phos,500
+Tobramycin Tr,800
+Tobramycin Pk,800
+Troponin I hs 2hr,1000
+Glucose Fast,1000
+Tobramycin Rnd,800
+Phos Ser,500
+GTT 2H 75 Diab,1000
+GTT Fast 75 Diab,1000
+Troponin I hs,1000
+Troponin I hs baseline,1000
+Troponin I hs 4hr,1000
+Troponin I hs 6hr,1000
+Protein Ser,1000
+"Bilirubin,Total and Direct",100
+Sepsis Lactate w/Reflex,1000
+"Misc Chem, BJH",1000
+Hep FuncPnlS,250
+Lytes Pnl Plas,250
+BUN,1000
+Cystatin C,1000
+Renal Pnl Ser,250
+Potassium Ser,250
+Troponin T hs,1000
+Reflex IgA Ped,1000
+Ethylene glycol,1000
+"Cholesterol, HDL",1000
+"CS Peripheral, ACTH, 3 min",400
+CS Renal Plas,250
+"CS Peripheral, ACTH, Baseline 2",400
+"CS Peripheral, ACTH, 5 min",400
+"CS Peripheral, ACTH, 10 min",400
+"CS Right, ACTH, 10 min",400
+"CS Right, ACTH, 5 min",400
+"CS Right, ACTH, 3 min",400
+"CS Right, ACTH, Baseline 2",400
+"CS Right, ACTH, Baseline 1",400
+"CS Peripheral, ACTH, Baseline 1",400
+"CS Left, ACTH, 3 min",400
+"CS Left, ACTH, 10 min",400
+"CS Left, ACTH, Baseline 1",400
+"CS Left, ACTH, 5 min",400
+"CS Left, ACTH, Baseline 2",400
+Reflex IgM Ped,1000
+Vancomycin Pk,500
+zzTroponin T PHC,1000
+Lytes Pnl Ser,250
+Troponin I,1000
+Chloride,1000
+Troponin T hs 2hr,1000
+Bili TotalDirect  (AMH),60
+CO2 Totl,1000
+zzGTT Pre 100g,1000
+"CO2, Pancreatic Fluid",1000
+zzGTT Fast 100 Diab,1000
+zzGTT 2H 100 Diab,1000
+zzGTT 1H 100 Diab,1000
+zzGTT 3H 100 Diab,1000

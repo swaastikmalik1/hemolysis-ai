@@ -3,7 +3,7 @@ import { FileText, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { EmptyState, ErrorState, Loading, Notice, PageHeader, Panel, RiskBadge } from "@/components/common";
+import { EmptyState, ErrorState, Loading, PageHeader, Panel, RiskBadge } from "@/components/common";
 import { useApi } from "@/hooks/useApi";
 import { download, errMsg } from "@/lib/api";
 import { MODEL_NAMES, fmtDate, pct } from "@/lib/format";
@@ -37,7 +37,6 @@ export default function Reports() {
       <PageHeader eyebrow="Reports" title="PDF report generation"
         description="Download polished PDF reports for individual predictions and batch analyses. Each report includes inputs, probability, threshold, SHAP chart where available, rule-based observations, review recommendation, limitations and disclaimer." />
       <div className="space-y-6">
-        <Notice>Reports are generated on demand from stored records, so they always reflect the original model output and the latest review notes.</Notice>
         <Panel title="Individual prediction reports" subtitle="30 most recent individual predictions">
           {preds.loading ? <Loading /> : preds.error ? <ErrorState message={preds.error} /> : !preds.data.items.length ? <EmptyState title="No individual predictions" description="Run a prediction to create a report." /> : (
             <Table data-testid="reports-predictions-table">

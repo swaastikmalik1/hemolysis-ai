@@ -1,7 +1,7 @@
-import { ClipboardCheck, Download, ListChecks, ShieldAlert } from "lucide-react";
+import { Download, ListChecks } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { InfoTip, Notice, Panel, RiskBadge, Tag } from "@/components/common";
+import { InfoTip, Panel, RiskBadge } from "@/components/common";
 import { AiSummary } from "@/components/AiSummary";
 import { RiskGauge } from "@/charts/RiskGauge";
 import { ShapBar, ShapWaterfall } from "@/charts/Shap";
@@ -20,7 +20,6 @@ export const Observations = ({ items, modelType }) => (
     <div className="mb-3 flex items-center gap-2">
       <ListChecks className="h-4 w-4 text-slate-700" />
       <span className="font-display text-sm font-medium text-slate-900">Collection & handling observations</span>
-      <Tag>General educational guidance · not an SOP</Tag>
     </div>
     {modelType === "hemolysis" ? (
       <p className="text-sm text-slate-500">Model A uses patient and encounter context only, so collection-handling rules do not apply. Use the Sample Quality module to review handling parameters.</p>
@@ -70,20 +69,13 @@ export default function PredictionResult({ result, aiEnabled = false, aiAuto = f
           </div>
           <div>
             <Row k="Predicted probability" v={pct(result.probability, 2)} testId="result-probability-value"
-              tip="The model's estimated probability that the sample belongs to the positive (hemolysis-flag) class. It is a model output, not a confirmed diagnosis." />
+              tip="The model's estimated probability that the sample belongs to the positive (hemolysis-flag) class." />
             <Row k="Decision threshold" v={result.threshold.toFixed(4)} tip={result.threshold_source} testId="result-threshold" />
             <Row k="Threshold-based prediction" v={result.predicted_label ? "At / above threshold — flag" : "Below threshold"} testId="result-label" />
-            <Row k="Risk category cut-offs" v={`Moderate ≥ ${pct(result.moderate_cutoff, 0)} · High ≥ ${pct(result.threshold, 1)}`}
-              tip="Configurable in Settings. These are demonstration cut-offs, not clinically validated." />
+            <Row k="Risk category cut-offs" v={`Moderate ≥ ${pct(result.moderate_cutoff, 0)} · High ≥ ${pct(result.threshold, 1)}`} />
             <Row k="Suggested review status" v={result.review_status} testId="result-review-status" />
             <Row k="Model version" v={<span className="font-mono text-xs">{result.model_version.label}</span>} />
           </div>
-        </div>
-        <div className="mt-6 grid gap-3 md:grid-cols-2">
-          <Notice icon={ClipboardCheck}>{result.recommendation}</Notice>
-          <Notice tone="amber" icon={ShieldAlert}>
-            This probability is a statistical model estimate. Hemolysis can only be confirmed with a laboratory hemolysis index or another validated measurement.
-          </Notice>
         </div>
       </Panel>
 
@@ -95,8 +87,7 @@ export default function PredictionResult({ result, aiEnabled = false, aiAuto = f
                 <span key={c.feature}>
                   <b className="text-slate-900">{c.label} ({fmtValue(c.feature, c.value)})</b> {c.contribution > 0 ? "raised" : "lowered"} the output by {Math.abs(c.contribution * 100).toFixed(2)} pts{i < top.length - 1 ? "; " : "."}
                 </span>
-              ))}{" "}
-              These describe how the model used the inputs, not causes.
+              ))}
             </p>
           )}
           <div className="grid gap-8 lg:grid-cols-2">
@@ -107,7 +98,7 @@ export default function PredictionResult({ result, aiEnabled = false, aiAuto = f
             <div>
               <div className="eyebrow mb-2">Feature impact</div>
               <ShapBar contributions={expl.contributions} />
-              <p className="mt-2 text-[11px] text-slate-400"><span className="text-rose-600">■</span> raises output · <span className="text-sky-600">■</span> lowers output · <span className="text-slate-300">■</span> demographic attribute (not interpreted)</p>
+              <p className="mt-2 text-[11px] text-slate-400"><span className="text-rose-600">■</span> raises output · <span className="text-sky-600">■</span> lowers output</p>
             </div>
           </div>
         </Panel>

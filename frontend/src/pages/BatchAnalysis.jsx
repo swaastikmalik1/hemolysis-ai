@@ -148,8 +148,7 @@ export default function BatchAnalysis() {
 
   return (
     <>
-      <PageHeader eyebrow="Batch analysis" title="Batch CSV predictions"
-        description="Upload a CSV for one model at a time. Columns are validated against that model's exact schema — features from the two models are never mixed." />
+      <PageHeader eyebrow="Batch analysis" title="Batch CSV predictions" />
       <div className="space-y-6">
         <Panel title="1 · Choose model and upload" subtitle={`CSV only · max ${MAX_MB} MB · max 5,000 rows`}
           action={<Button size="sm" variant="outline" className="rounded-full text-xs" onClick={() => dl(`/batch/template/${modelType}`, `hemoguard_${modelType}_template.csv`)} data-testid="csv-template-download-btn"><Download className="mr-1.5 h-3.5 w-3.5" />Sample template</Button>}>

@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 export const NAV = [
   { to: "/", label: "Overview", icon: LayoutDashboard, id: "overview" },
-  { to: "/predict", label: "Hemolysis Prediction", icon: Droplets, id: "prediction" },
+  { to: "/predict", label: "ReCollect AI", icon: Droplets, id: "prediction" },
   { to: "/quality", label: "Sample Quality Assessment", icon: ShieldCheck, id: "quality" },
   { to: "/batch", label: "Batch Analysis", icon: FileSpreadsheet, id: "batch" },
   { to: "/xai", label: "Explainable AI", icon: Sparkles, id: "xai" },

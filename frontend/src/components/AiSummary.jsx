@@ -54,9 +54,6 @@ export const AiSummary = ({ prediction, auto = false, enabled = true }) => {
           {enabled ? "Generate a short, cautious explanation of this output written by an AI model from the inputs, probability, SHAP values and rule observations." : "AI summaries are disabled in Settings."}
         </p>
       )}
-      <p className="mt-3 text-[11px] text-slate-400">
-        Written by an AI language model{meta?.model ? ` (${meta.model})` : ""}. It may contain errors and is not a clinical interpretation.
-      </p>
     </div>
   );
 };
