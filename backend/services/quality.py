@@ -161,9 +161,11 @@ def to_specimens(rec: pd.DataFrame) -> pd.DataFrame:
 
 
 def _department(spec: pd.DataFrame, rec_has_dept: bool, unit_names: dict) -> tuple[pd.Series, str]:
-    if rec_has_dept:
-        return spec["department"], "Department column in the uploaded file"
     mapped = {k: v.get("department") for k, v in unit_names.items() if v.get("department")}
+    if rec_has_dept:
+        if mapped:
+            return spec["department"].fillna(spec["nursing_unit"].map(mapped)), "Department column, with your unit mapping for blank rows"
+        return spec["department"], "Department column in the uploaded file"
     if mapped:
         return spec["nursing_unit"].map(mapped), "Your nursing unit → department mapping"
     return spec["encounter_type"], "Encounter type (no department column mapped)"

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { api, errMsg } from "@/lib/api";
@@ -108,12 +108,13 @@ const fmt = (v, useRate) => (useRate ? pct(v) : hi(v));
 const diff = (r, useRate) => (r.diff === null ? "—" : useRate ? `${r.diff > 0 ? "+" : ""}${(r.diff * 100).toFixed(1)} pts` : `${r.diff > 0 ? "+" : ""}${r.diff.toFixed(1)}`);
 const TONE = { Improved: "text-emerald-700 font-medium", Worsened: "text-rose-700 font-medium", "No clear change": "text-slate-600", "Too few specimens": "text-slate-400" };
 
-export const Tracking = ({ datasets }) => {
+export const Tracking = ({ datasets, settingsKey }) => {
   const own = datasets.filter((d) => !d.demo);
   const [prev, setPrev] = useState("");
   const [curr, setCurr] = useState("");
   const [res, setRes] = useState(null);
   const [busy, setBusy] = useState(false);
+  useEffect(() => { setRes(null); }, [settingsKey, datasets]);
   const run = async () => {
     setBusy(true);
     setRes(null);
@@ -140,8 +141,8 @@ export const Tracking = ({ datasets }) => {
       {own.length < 2 ? <p className="text-sm text-slate-500">Upload at least two periods (for example two months or quarters) to compare them.</p> : (
         <>
           <div className="flex flex-wrap items-end gap-3">
-            <Pick label="Previous period" value={prev} allLabel={null} options={opts} onChange={setPrev} testId="tracking-prev" className="min-w-[220px]" />
-            <Pick label="Current period" value={curr} allLabel={null} options={opts} onChange={setCurr} testId="tracking-curr" className="min-w-[220px]" />
+            <Pick label="Previous period" value={prev} allLabel={null} options={opts} onChange={(v) => { setPrev(v); setRes(null); }} testId="tracking-prev" className="min-w-[220px]" />
+            <Pick label="Current period" value={curr} allLabel={null} options={opts} onChange={(v) => { setCurr(v); setRes(null); }} testId="tracking-curr" className="min-w-[220px]" />
             <Button onClick={run} disabled={!prev || !curr || prev === curr || busy} className="h-9 bg-slate-900 hover:bg-slate-800" data-testid="tracking-run">{busy ? "Comparing…" : "Compare"}</Button>
           </div>
           {res && (

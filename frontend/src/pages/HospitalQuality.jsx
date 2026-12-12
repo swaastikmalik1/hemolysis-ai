@@ -88,7 +88,7 @@ export default function HospitalQuality() {
             <Pick key={k} label={l} value={filters[k]} options={res.options[k] || []} onChange={(v) => setFilters({ ...filters, [k]: v })} testId={`filter-${k}`} />
           ))}
           {Object.values(filters).some(Boolean) && <Button variant="ghost" size="sm" onClick={() => setFilters({})} data-testid="clear-filters">Clear filters</Button>}
-          <Button variant="outline" className="ml-auto h-9" onClick={report} disabled={!ready} data-testid="download-report"><Download className="mr-1 h-4 w-4" />Download PDF report</Button>
+          <Button variant="outline" className="ml-auto h-9" onClick={report} disabled={!ready || loading} data-testid="download-report"><Download className="mr-1 h-4 w-4" />Download PDF report</Button>
         </div>
       )}
 
@@ -108,7 +108,7 @@ export default function HospitalQuality() {
           <Findings items={res.findings} />
         </div>
       )}
-      <Tracking datasets={datasets} />
+      <Tracking datasets={datasets} settingsKey={JSON.stringify(settings)} />
     </div>
   );
 }
