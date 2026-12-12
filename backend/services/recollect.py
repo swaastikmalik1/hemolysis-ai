@@ -10,7 +10,7 @@ from core.config import DATA_DIR
 
 FIELDS = {
     "hemolysis_index": {"label": "Hemolysis index", "required": True, "aliases": ["hemolysis_index", "hi", "h_index", "hemolysis", "hil_h"]},
-    "specimen_id": {"label": "Specimen ID", "aliases": ["specimen_id", "specimen", "sample_id", "accession", "tube_id"]},
+    "specimen_id": {"label": "Specimen ID", "required": True, "aliases": ["specimen_id", "specimen", "sample_id", "accession", "tube_id"]},
     "collector_id": {"label": "Collector ID", "aliases": ["collector_id", "collector", "phlebotomist", "drawn_by", "staff_id"]},
     "nursing_unit": {"label": "Nursing unit / department", "aliases": ["nursing_unit", "unit", "department", "ward", "location"]},
     "draw_site": {"label": "Draw site", "aliases": ["draw_site", "site", "collection_site", "venipuncture_site"]},
@@ -169,15 +169,15 @@ def analyze(spec: pd.DataFrame, cutoff: float, min_samples: int, filters: dict, 
     for kind, block in [("collector", collectors), ("nursing_unit", patterns["nursing_unit"]), ("draw_site", patterns["draw_site"])]:
         flagged = [r for r in block["rows"] if r["flag"] == "Training Priority"]
         flagged.sort(key=lambda r: -r["ci_low"])
-        for r in flagged[:8]:
+        for r in flagged:
             priorities.append({"kind": kind, "name": r["category"], "rate": r["rate"], "total": r["total"],
                                "hemolysed": r["hemolysed"], "text": _sentence(kind, r["category"], r, lab_rate)})
 
     options = {d: sorted(spec[d].dropna().astype(str).unique().tolist()) for d in FILTER_DIMS}
     return {
-        "summary": {"specimens": n, "hemolysed": k, "rate": lab_rate, "redraw_specimens": redraw,
-                    "redraw_rate": redraw / n if n else 0.0, "with_threshold": with_thr,
-                    "potential_recollections": redraw, "collectors": len(collectors["rows"]),
+        "summary": {"specimens": n, "hemolysed": k, "rate": lab_rate, "redraw_specimens": redraw if with_thr else None,
+                    "redraw_rate": redraw / with_thr if with_thr else None, "with_threshold": with_thr,
+                    "potential_recollections": redraw if with_thr else None, "collectors": len(collectors["rows"]),
                     "missing_collector": collectors["missing"], "tests": int(spec["tests"].sum()),
                     "max_hi": float(spec["hemolysis_index"].max()) if n else None},
         "collectors": collectors,
@@ -207,8 +207,9 @@ def suggest_mapping(columns: list[str]) -> dict:
 
 
 def standardize(df: pd.DataFrame, mapping: dict) -> tuple[pd.DataFrame, dict]:
-    if not mapping.get("hemolysis_index") or mapping["hemolysis_index"] not in df.columns:
-        raise ValueError("Map a column to Hemolysis index — it is required.")
+    for f in ("hemolysis_index", "specimen_id"):
+        if not mapping.get(f) or mapping[f] not in df.columns:
+            raise ValueError(f"Map a column to {FIELDS[f]['label']} — it is required.")
     used = {f: c for f, c in mapping.items() if f in FIELDS and c}
     missing_cols = [c for c in used.values() if c not in df.columns]
     if missing_cols:

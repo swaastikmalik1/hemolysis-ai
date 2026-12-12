@@ -9,7 +9,7 @@ import { api, errMsg } from "@/lib/api";
 
 const NONE = "__none__";
 
-export default function UploadMapper({ fields, onReady }) {
+export default function UploadMapper({ fields, onReady, onFileChange }) {
   const [file, setFile] = useState(null);
   const [info, setInfo] = useState(null);
   const [mapping, setMapping] = useState({});
@@ -19,6 +19,8 @@ export default function UploadMapper({ fields, onReady }) {
 
   const pick = async (f) => {
     if (!f) return;
+    onFileChange();
+    setInfo(null);
     setBusy(true);
     try {
       const fd = new FormData();
@@ -34,7 +36,7 @@ export default function UploadMapper({ fields, onReady }) {
     }
   };
 
-  const ready = !!mapping.hemolysis_index;
+  const ready = !!mapping.hemolysis_index && !!mapping.specimen_id;
   return (
     <Panel title="Your laboratory dataset" testId="upload-panel"
       subtitle="Upload a CSV of specimen or test results (max 20 MB), then match its columns to the fields below. The file is analysed in memory and not stored.">

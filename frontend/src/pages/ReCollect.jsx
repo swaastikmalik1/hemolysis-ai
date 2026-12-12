@@ -14,8 +14,9 @@ const Summary = ({ s }) => (
     <StatCard label="Specimens analysed" value={s.specimens.toLocaleString()} hint={`${s.tests.toLocaleString()} test results`} icon={TestTubes} testId="stat-specimens" />
     <StatCard label="Hemolysis-positive" value={s.hemolysed.toLocaleString()} hint="HI at or above the cut-off" icon={Droplets} accent testId="stat-hemolysed" />
     <StatCard label="Overall hemolysis rate" value={`${(s.rate * 100).toFixed(1)}%`} hint={`${s.hemolysed.toLocaleString()} of ${s.specimens.toLocaleString()}`} icon={Activity} testId="stat-rate" />
-    <StatCard label="Exceeding redraw threshold" value={s.redraw_specimens.toLocaleString()} hint={`${(s.redraw_rate * 100).toFixed(2)}% of specimens`} icon={FlaskConical} testId="stat-redraw" />
-    <StatCard label="Potential recollections" value={s.potential_recollections.toLocaleString()} hint="Estimate · one per specimen" icon={RotateCcw} accent testId="stat-recollections" />
+    <StatCard label="Exceeding redraw threshold" value={s.redraw_specimens === null ? "—" : s.redraw_specimens.toLocaleString()}
+      hint={s.redraw_specimens === null ? "No redraw thresholds available" : `${(s.redraw_rate * 100).toFixed(2)}% of ${s.with_threshold.toLocaleString()} specimens with a threshold`} icon={FlaskConical} testId="stat-redraw" />
+    <StatCard label="Potential recollections" value={s.potential_recollections === null ? "—" : s.potential_recollections.toLocaleString()} hint="Estimate · one per specimen" icon={RotateCcw} accent testId="stat-recollections" />
   </div>
 );
 
@@ -80,7 +81,7 @@ export default function ReCollect() {
         {res && <Tag tone={isUpload ? "rose" : "slate"} testId="source-badge">{isUpload ? "Results from your uploaded dataset" : "AACC demonstration results"}</Tag>}
       </div>
 
-      {source === "upload" && meta && <div className="mb-6"><UploadMapper fields={meta.fields} onReady={(u) => { setFilters({}); setUpload(u); }} /></div>}
+      {source === "upload" && meta && <div className="mb-6"><UploadMapper fields={meta.fields} onReady={(u) => { setFilters({}); setUpload(u); }} onFileChange={() => { setUpload(null); setRes(null); }} /></div>}
 
       {(source === "aacc" || upload) && (
         <div className="panel mb-6 flex flex-wrap items-end gap-4 p-5" data-testid="recollect-controls">
@@ -114,7 +115,7 @@ export default function ReCollect() {
               <Priorities items={res.priorities} minSamples={res.params.min_samples} />
               <CollectorTable block={res.collectors} labRate={res.summary.rate} minSamples={res.params.min_samples} />
               <PatternPanel patterns={res.patterns} labRate={res.summary.rate} minSamples={res.params.min_samples} />
-              <CostPanel cost={res.cost} sourceNote={costNote} />
+              {res.summary.redraw_specimens === null ? <ErrorState message="Redraw and cost analysis is unavailable: no redraw threshold was mapped or entered." /> : <CostPanel cost={res.cost} sourceNote={costNote} />}
             </>
           )}
         </div>

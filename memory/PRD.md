@@ -32,3 +32,9 @@ Original pkl (sklearn 1.10) can't load on Python 3.11/sklearn 1.9.1 → loader t
 - Model B retrained with monotonic constraint on processing_delay_min (scripts/train_pre_monotonic.py → artifacts/compatible/pre_analytical_model_monotonic.joblib, loaded first). Delay ↑ ⇒ risk never ↓ with other inputs fixed.
 - Removed page tags, Analytics page; Explainable AI simplified (selector, feature impact bar, up/down lists, overall importance).
 - Settings always defaults now (page removed). XAI selector stale-record fix; old result cleared on new submit.
+
+## Update 3 (2026-12-12) — Model A → ReCollect AI
+- /predict now "ReCollect AI — Hemolysis Prevention Intelligence": observed-data dashboard on AACC hemolysis_index_results.csv (specimen-level dedup, max HI, redraw if any test HI > orderable threshold), collector table (Wilson CI labels), 6 pattern charts, cost estimates from redraw_costs.csv, Training Priorities, CSV upload with column mapping (Specimen ID + HI required; optional threshold/cost), analysed in memory, kept separate from AACC.
+- Backend: services/recollect.py, routes/recollect.py (/api/recollect/*). Old Model A prediction API retained for Batch/XAI/Overview.
+- Removed result-screen cautions (prior request).
+- Backlog: keyboard-accessible upload, label associations, per-encounter costs for uploads, AM/PM time parsing, conflicting specimen metadata handling, uncapped cost-by-unit table, PDF report text cautions.

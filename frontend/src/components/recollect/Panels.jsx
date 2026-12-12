@@ -14,7 +14,7 @@ export const PatternPanel = ({ patterns, labRate, minSamples }) => {
   const rows = vertical ? block.rows : block.rows.slice(0, 25);
   return (
     <Panel title="Collection pattern analysis" testId="pattern-panel"
-      subtitle="Bars show the observed hemolysis rate; hover for specimen counts. Dashed red line = lab average. Grey bars have fewer than the minimum specimens.">
+      subtitle="Bars show the observed hemolysis rate; hover for specimen counts. Dashed red line = lab average. Red = Training Priority, amber = Further Review, grey = too few specimens.">
       <Tabs value={dim} onValueChange={setDim}>
         <TabsList className="mb-4 flex h-auto flex-wrap">
           {DIMS.map((d) => <TabsTrigger key={d} value={d} data-testid={`pattern-tab-${d}`}>{patterns[d].label}</TabsTrigger>)}
@@ -70,12 +70,15 @@ export const CostPanel = ({ cost, sourceNote }) => (
 
 const KIND = { collector: "Collector", nursing_unit: "Nursing unit", draw_site: "Draw site" };
 
-export const Priorities = ({ items, minSamples }) => (
+export const Priorities = ({ items, minSamples }) => {
+  const [all, setAll] = useState(false);
+  const shown = all ? items : items.slice(0, 6);
+  return (
   <Panel title="Training priorities" testId="training-priorities"
     subtitle={`Shown only where the observed rate is clearly above the lab average (95% CI) and there are at least ${minSamples} specimens. Recommendations should be reviewed by authorised laboratory staff.`}>
     {!items.length ? <EmptyState icon={GraduationCap} title="No training priorities" description="No collector or area has a clearly higher observed rate with enough specimens." /> : (
       <ul className="space-y-3">
-        {items.map((p) => (
+        {shown.map((p) => (
           <li key={`${p.kind}-${p.name}`} className="flex gap-3 rounded-xl border border-slate-100 p-4" data-testid="training-priority-item">
             <span className="mt-0.5 h-fit rounded-md bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-rose-700">{KIND[p.kind]}</span>
             <p className="text-sm leading-relaxed text-slate-700">{p.text}</p>
@@ -83,5 +86,11 @@ export const Priorities = ({ items, minSamples }) => (
         ))}
       </ul>
     )}
+    {items.length > 6 && (
+      <button type="button" onClick={() => setAll(!all)} className="mt-4 text-sm font-medium text-rose-700 hover:underline" data-testid="priorities-toggle">
+        {all ? "Show fewer" : `Show all ${items.length}`}
+      </button>
+    )}
   </Panel>
-);
+  );
+};
