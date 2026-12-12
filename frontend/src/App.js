@@ -11,12 +11,7 @@ import QualityAssessment from "@/pages/QualityAssessment";
 import BatchAnalysis from "@/pages/BatchAnalysis";
 import Analytics from "@/pages/Analytics";
 import ExplainableAI from "@/pages/ExplainableAI";
-import DatasetExplorer from "@/pages/DatasetExplorer";
-import History from "@/pages/History";
 import Reports from "@/pages/Reports";
-import ModelInfo from "@/pages/ModelInfo";
-import Settings from "@/pages/Settings";
-import About from "@/pages/About";
 
 function App() {
   return (
@@ -33,12 +28,7 @@ function App() {
               <Route path="/batch" element={<BatchAnalysis />} />
               <Route path="/analytics" element={<Analytics />} />
               <Route path="/xai" element={<ExplainableAI />} />
-              <Route path="/dataset" element={<DatasetExplorer />} />
-              <Route path="/history" element={<History />} />
               <Route path="/reports" element={<Reports />} />
-              <Route path="/model" element={<ModelInfo />} />
-              <Route path="/settings" element={<Settings />} />
-              <Route path="/about" element={<About />} />
               <Route path="*" element={<Overview />} />
             </Route>
           </Routes>

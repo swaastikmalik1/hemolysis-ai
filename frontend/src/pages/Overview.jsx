@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import PredictionDetailDialog from "@/components/PredictionDetailDialog";
 import { Activity, AlertOctagon, CheckCircle2, ClipboardList, Droplets, Gauge, RefreshCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -33,6 +35,7 @@ export const RecentTable = ({ rows, onOpen }) => (
 
 export default function Overview() {
   const navigate = useNavigate();
+  const [openId, setOpenId] = useState(null);
   const { data, loading, error, reload } = useApi("/overview");
   if (loading) return <Loading label="Loading dashboard…" />;
   if (error) return <ErrorState message={error} onRetry={reload} />;
@@ -79,9 +82,10 @@ export default function Overview() {
               ) : <EmptyState title="No Model B records" description="Assess a sample's collection parameters to see factor prevalence." />}
             </Panel>
           </div>
-          <Panel title="Prediction activity" subtitle="Most recent records" action={<Button size="sm" variant="ghost" className="rounded-full text-xs" onClick={() => navigate("/history")}>View all</Button>}>
-            <RecentTable rows={data.recent} onOpen={(id) => navigate(`/history?open=${id}`)} />
+          <Panel title="Prediction activity" subtitle="Most recent records — click a row for details">
+            <RecentTable rows={data.recent} onOpen={setOpenId} />
           </Panel>
+          <PredictionDetailDialog id={openId} onClose={() => setOpenId(null)} onChanged={reload} />
         </div>
       )}
     </>

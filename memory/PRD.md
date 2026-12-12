@@ -24,3 +24,6 @@ Original pkl (sklearn 1.10) can't load on Python 3.11/sklearn 1.9.1 → loader t
 - P1: batch delete/fail while running (cancel worker), retry failed batch
 - P2: age >89 stored as entered (currently capped like training), out-of-order guard on XAI selector, dataset filter chip when demographics hidden
 - P2: explicit error if threshold.txt missing
+
+## Update (2026-12-12)
+- Per user: removed Dataset Explorer, Prediction History, Model Information, Settings and About pages from the app, plus the top disclaimer banner, the 'Academic prototype' badge and the sign-in page disclaimer. Recent predictions on Overview open a details dialog (review/notes/PDF/delete). Backend endpoints kept.

@@ -28,7 +28,7 @@ export default function PredictionModule({ modelType, defaults, formTitle, formS
     try {
       const res = await api.post(`/predict/${modelType}`, values);
       setResult(res.data);
-      toast.success(`Prediction ${res.data.id} saved to history`);
+      toast.success(`Prediction ${res.data.id} saved`);
       setTimeout(() => document.getElementById("result-anchor")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
     } catch (err) {
       const d = err?.response?.data?.detail;

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { Navigate, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Navigate, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Show, UserButton, useAuth } from "@clerk/react";
 import {
-  BarChart3, Cpu, Database, Droplets, FileSpreadsheet, FileText, GraduationCap, History, LayoutDashboard,
-  Menu, PanelLeftClose, PanelLeftOpen, Search, ShieldCheck, SlidersHorizontal, Sparkles,
+  BarChart3, Droplets, FileSpreadsheet, FileText, LayoutDashboard,
+  Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck, Sparkles,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Logo } from "@/components/Logo";
@@ -17,12 +17,7 @@ export const NAV = [
   { to: "/batch", label: "Batch Analysis", icon: FileSpreadsheet, id: "batch" },
   { to: "/analytics", label: "Analytics", icon: BarChart3, id: "analytics" },
   { to: "/xai", label: "Explainable AI", icon: Sparkles, id: "xai" },
-  { to: "/dataset", label: "Dataset Explorer", icon: Database, id: "dataset" },
-  { to: "/history", label: "Prediction History", icon: History, id: "history" },
   { to: "/reports", label: "Reports", icon: FileText, id: "reports" },
-  { to: "/model", label: "Model Information", icon: Cpu, id: "model-info" },
-  { to: "/settings", label: "Settings", icon: SlidersHorizontal, id: "settings" },
-  { to: "/about", label: "About Project", icon: GraduationCap, id: "about" },
 ];
 
 const NavItems = ({ collapsed, onNavigate }) => (
@@ -81,13 +76,7 @@ const StatusPill = () => {
 
 const Topbar = ({ onMenu }) => {
   const { pathname } = useLocation();
-  const navigate = useNavigate();
-  const [q, setQ] = useState("");
   const current = NAV.find((n) => (n.to === "/" ? pathname === "/" : pathname.startsWith(n.to)));
-  const submit = (e) => {
-    e.preventDefault();
-    if (q.trim()) navigate(`/history?q=${encodeURIComponent(q.trim())}`);
-  };
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur-md sm:px-8">
       <button className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden" onClick={onMenu} aria-label="Open navigation" data-testid="mobile-menu-btn">
@@ -99,19 +88,8 @@ const Topbar = ({ onMenu }) => {
           <span className="font-medium text-slate-800" data-testid="topbar-current-module">{current?.label || "HemoGuard AI"}</span>
         </div>
       </div>
-      <form onSubmit={submit} className="relative hidden md:block">
-        <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Search prediction ID…"
-          className="h-9 w-56 rounded-full border border-slate-200 bg-slate-50 pl-9 pr-3 text-[13px] outline-none transition-colors focus:border-slate-300 focus:bg-white lg:w-64"
-          data-testid="global-search-input"
-        />
-      </form>
       <StatusPill />
       <Clock />
-      <span className="hidden rounded-md bg-slate-100 px-2 py-1 text-[10.5px] font-medium text-slate-500 lg:inline" data-testid="academic-badge">Academic prototype</span>
       <div data-testid="user-menu"><UserButton /></div>
     </header>
   );
@@ -157,9 +135,6 @@ export default function AppLayout() {
           </Sheet>
           <div className="flex min-w-0 flex-1 flex-col">
             <Topbar onMenu={() => setMobile(true)} />
-            <div className="border-b border-slate-200/70 bg-slate-100/70 px-4 py-2 text-[11.5px] text-slate-500 sm:px-8" data-testid="disclaimer-banner">
-              Academic research prototype — model outputs are estimates, not diagnoses. Not clinically validated. Use synthetic or de-identified data only.
-            </div>
             <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-8 sm:px-8 lg:py-10">
               <Outlet />
             </main>

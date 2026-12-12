@@ -1,5 +1,4 @@
-import { useNavigate } from "react-router-dom";
-import { ClipboardCheck, Download, ExternalLink, ListChecks, ShieldAlert } from "lucide-react";
+import { ClipboardCheck, Download, ListChecks, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { InfoTip, Notice, Panel, RiskBadge, Tag } from "@/components/common";
@@ -43,7 +42,6 @@ export const Observations = ({ items, modelType }) => (
 );
 
 export default function PredictionResult({ result, aiEnabled = false, aiAuto = false }) {
-  const navigate = useNavigate();
   const expl = result.explanation;
   const top = expl ? expl.contributions.filter((c) => !c.sensitive).slice(0, 3) : [];
   const pdf = async () => {
@@ -62,7 +60,6 @@ export default function PredictionResult({ result, aiEnabled = false, aiAuto = f
         action={
           <div className="flex gap-2">
             <Button size="sm" variant="outline" className="h-8 rounded-full text-xs" onClick={pdf} data-testid="pdf-generate-btn"><Download className="mr-1.5 h-3.5 w-3.5" />PDF report</Button>
-            <Button size="sm" variant="ghost" className="h-8 rounded-full text-xs" onClick={() => navigate(`/history?open=${result.id}`)} data-testid="view-in-history-btn"><ExternalLink className="mr-1.5 h-3.5 w-3.5" />History</Button>
           </div>
         }
       >

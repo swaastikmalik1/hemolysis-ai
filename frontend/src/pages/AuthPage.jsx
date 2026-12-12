@@ -13,7 +13,6 @@ export default function AuthPage({ children }) {
             <span className="font-display text-lg font-semibold">HemoGuard <span className="text-rose-500">AI</span></span>
           </div>
           <div className="max-w-md">
-            <div className="eyebrow mb-4 text-slate-500">Academic research prototype</div>
             <h1 className="font-display text-4xl font-semibold leading-tight tracking-tight">
               AI-Based Hemolysis Detection and Blood Sample Quality Assessment
             </h1>
@@ -29,9 +28,6 @@ export default function AuthPage({ children }) {
               ))}
             </div>
           </div>
-          <p className="text-[11px] leading-relaxed text-slate-600">
-            Not clinically validated. Outputs are statistical estimates and must not be used for diagnostic decisions.
-          </p>
           <div className="pointer-events-none absolute -right-24 top-1/3 h-72 w-72 rounded-full border border-rose-500/20" />
           <div className="pointer-events-none absolute -right-10 top-[42%] h-40 w-40 rounded-full border border-rose-500/30" />
         </div>
