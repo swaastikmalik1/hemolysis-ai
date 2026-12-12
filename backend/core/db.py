@@ -24,6 +24,11 @@ INDEXES: dict[str, list[IndexModel]] = {
     "app_settings": [IndexModel([("user_id", ASCENDING)], name="user_id", unique=True)],
     "model_metadata": [IndexModel([("key", ASCENDING)], name="key", unique=True)],
     "dataset_metadata": [IndexModel([("key", ASCENDING)], name="key", unique=True)],
+    "quality_datasets": [
+        IndexModel([("id", ASCENDING)], name="id", unique=True),
+        IndexModel([("user_id", ASCENDING), ("created_at", DESCENDING)], name="user_created"),
+    ],
+    "quality_settings": [IndexModel([("user_id", ASCENDING)], name="user_id", unique=True)],
 }
 
 
