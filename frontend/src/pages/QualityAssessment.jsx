@@ -1,4 +1,4 @@
-import { PageHeader, Tag } from "@/components/common";
+import { PageHeader } from "@/components/common";
 import PredictionModule from "@/components/PredictionModule";
 
 const DEFAULTS = {
@@ -13,7 +13,6 @@ export default function QualityAssessment() {
         eyebrow="Module B · Pre-analytical sample quality"
         title="Sample Quality Assessment"
         description="Assesses collection and handling parameters with the pre-analytical model, and highlights parameters that may warrant laboratory review."
-        actions={<><Tag tone="amber">Synthetic training data</Tag><Tag>Not clinically validated</Tag></>}
       />
       <PredictionModule
         modelType="pre_analytical"

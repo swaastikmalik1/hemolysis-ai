@@ -9,7 +9,6 @@ import Overview from "@/pages/Overview";
 import HemolysisPrediction from "@/pages/HemolysisPrediction";
 import QualityAssessment from "@/pages/QualityAssessment";
 import BatchAnalysis from "@/pages/BatchAnalysis";
-import Analytics from "@/pages/Analytics";
 import ExplainableAI from "@/pages/ExplainableAI";
 import Reports from "@/pages/Reports";
 
@@ -26,7 +25,6 @@ function App() {
               <Route path="/predict" element={<HemolysisPrediction />} />
               <Route path="/quality" element={<QualityAssessment />} />
               <Route path="/batch" element={<BatchAnalysis />} />
-              <Route path="/analytics" element={<Analytics />} />
               <Route path="/xai" element={<ExplainableAI />} />
               <Route path="/reports" element={<Reports />} />
               <Route path="*" element={<Overview />} />

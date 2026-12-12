@@ -25,7 +25,8 @@ SPECS = {
     HEMO: {"original": "hemolysis_model.pkl", "compatible": "hemolysis_model.joblib", "script": "train_model.py",
            "algorithm": "RandomForestClassifier (300 trees, min_samples_leaf=5, class_weight=balanced)"},
     PRE: {"original": "pre_analytical_model.pkl", "compatible": "pre_analytical_model.joblib", "script": "pre_analytical_model.py",
-          "algorithm": "RandomForestClassifier (200 trees, class_weight=balanced)"},
+          "adjusted": "pre_analytical_model_monotonic.joblib",
+          "algorithm": "RandomForestClassifier (200 trees, class_weight=balanced, monotonic increasing in processing_delay_min)"},
 }
 GLOBAL_SAMPLE = 200
 BACKGROUND = 100
@@ -106,8 +107,12 @@ class ModelRegistry:
         lm, spec = self.models[m], SPECS[m]
         t0 = time.time()
         orig, compat = ORIGINAL_DIR / spec["original"], COMPAT_DIR / spec["compatible"]
+        adjusted = COMPAT_DIR / spec["adjusted"] if spec.get("adjusted") else None
         try:
-            lm.pipeline, lm.variant, lm.sha = joblib.load(orig), "original", _sha(orig)
+            if adjusted and adjusted.exists():
+                lm.pipeline, lm.variant, lm.sha = joblib.load(adjusted), "delay_monotonic", _sha(adjusted)
+            else:
+                lm.pipeline, lm.variant, lm.sha = joblib.load(orig), "original", _sha(orig)
         except Exception as exc:
             lm.original_error = _sanitize(exc)
             log.warning("Original %s artifact could not be loaded: %s", m, lm.original_error)
@@ -238,7 +243,8 @@ class ModelRegistry:
         ev = self.build_meta.get(m, {}) if m == HEMO else {}
         return {
             "model_type": m, "name": MODEL_LABELS[m], "status": lm.status, "variant": lm.variant,
-            "variant_label": {"original": "Original project artifact", "compatible_rebuild": "Runtime-compatible rebuild of your training script"}.get(lm.variant, "Unavailable"),
+            "variant_label": {"original": "Original project artifact", "compatible_rebuild": "Runtime-compatible rebuild of your training script",
+                              "delay_monotonic": "Retrained: risk rises with processing delay"}.get(lm.variant, "Unavailable"),
             "original_artifact": spec["original"], "original_sklearn_version": _original_version(ORIGINAL_DIR / spec["original"]),
             "original_load_error": lm.original_error, "runtime_sklearn_version": sklearn.__version__,
             "artifact_sha256": lm.sha, "training_script": spec["script"], "algorithm": spec["algorithm"],

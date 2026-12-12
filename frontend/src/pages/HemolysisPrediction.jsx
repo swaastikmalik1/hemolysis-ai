@@ -1,4 +1,4 @@
-import { PageHeader, Tag } from "@/components/common";
+import { PageHeader } from "@/components/common";
 import PredictionModule from "@/components/PredictionModule";
 
 const DEFAULTS = {
@@ -13,7 +13,6 @@ export default function HemolysisPrediction() {
         eyebrow="Module A · Hemolysis risk prediction"
         title="Hemolysis Risk Prediction"
         description="Estimates the probability that a specimen exceeds its test-specific hemolysis redraw threshold, using the patient and encounter context the model was trained on."
-        actions={<><Tag tone="blue">Trained on prepared_data.csv</Tag><Tag>Threshold from threshold.txt</Tag></>}
       />
       <PredictionModule
         modelType="hemolysis"

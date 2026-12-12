@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Navigate, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Show, UserButton, useAuth } from "@clerk/react";
 import {
-  BarChart3, Droplets, FileSpreadsheet, FileText, LayoutDashboard,
+  Droplets, FileSpreadsheet, FileText, LayoutDashboard,
   Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck, Sparkles,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -15,7 +15,6 @@ export const NAV = [
   { to: "/predict", label: "Hemolysis Prediction", icon: Droplets, id: "prediction" },
   { to: "/quality", label: "Sample Quality Assessment", icon: ShieldCheck, id: "quality" },
   { to: "/batch", label: "Batch Analysis", icon: FileSpreadsheet, id: "batch" },
-  { to: "/analytics", label: "Analytics", icon: BarChart3, id: "analytics" },
   { to: "/xai", label: "Explainable AI", icon: Sparkles, id: "xai" },
   { to: "/reports", label: "Reports", icon: FileText, id: "reports" },
 ];
