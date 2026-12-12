@@ -25,6 +25,7 @@ export default function PredictionModule({ modelType, defaults, formTitle, formS
       return;
     }
     setBusy(true);
+    setResult(null);
     try {
       const res = await api.post(`/predict/${modelType}`, values);
       setResult(res.data);

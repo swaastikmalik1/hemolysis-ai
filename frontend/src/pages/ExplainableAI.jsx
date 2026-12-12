@@ -30,7 +30,11 @@ const ThisPrediction = () => {
     }).catch(() => setItems([]));
   }, []);
   useEffect(() => {
-    if (pid) api.get(`/predictions/${pid}`).then((r) => setRec(r.data));
+    if (!pid) return;
+    let active = true;
+    setRec(null);
+    api.get(`/predictions/${pid}`).then((r) => active && setRec(r.data)).catch(() => {});
+    return () => { active = false; };
   }, [pid]);
   if (items === null) return <Loading />;
   if (!items.length) return <EmptyState icon={Sparkles} title="No predictions yet" description="Run a prediction first, then come back to see what influenced it." />;

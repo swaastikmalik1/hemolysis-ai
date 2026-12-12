@@ -102,3 +102,5 @@ if __name__ == "__main__":
             "hemolysis": hemo, "pre_analytical": pre}
     (OUT / "build_metadata.json").write_text(json.dumps(meta, indent=2))
     print(json.dumps({k: v for k, v in hemo.items() if k not in ("pr_curve", "roc_curve")}, indent=2))
+    import runpy
+    runpy.run_path(str(Path(__file__).with_name("train_pre_monotonic.py")), run_name="__main__")

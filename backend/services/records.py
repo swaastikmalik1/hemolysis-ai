@@ -16,8 +16,8 @@ def new_id(prefix: str) -> str:
 
 
 async def get_settings(user_id: str) -> dict:
-    doc = await db.app_settings.find_one({"user_id": user_id}, {"_id": 0, "user_id": 0})
-    return {**DEFAULT_SETTINGS, **(doc or {})}
+    # Settings page was removed: model cut-offs and AI options always use defaults.
+    return dict(DEFAULT_SETTINGS)
 
 
 def cutoffs(model_type: str, settings: dict) -> tuple[float, float, str]:

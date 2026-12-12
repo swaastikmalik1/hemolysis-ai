@@ -27,3 +27,8 @@ Original pkl (sklearn 1.10) can't load on Python 3.11/sklearn 1.9.1 → loader t
 
 ## Update (2026-12-12)
 - Per user: removed Dataset Explorer, Prediction History, Model Information, Settings and About pages from the app, plus the top disclaimer banner, the 'Academic prototype' badge and the sign-in page disclaimer. Recent predictions on Overview open a details dialog (review/notes/PDF/delete). Backend endpoints kept.
+
+## Update 2 (2026-12-12)
+- Model B retrained with monotonic constraint on processing_delay_min (scripts/train_pre_monotonic.py → artifacts/compatible/pre_analytical_model_monotonic.joblib, loaded first). Delay ↑ ⇒ risk never ↓ with other inputs fixed.
+- Removed page tags, Analytics page; Explainable AI simplified (selector, feature impact bar, up/down lists, overall importance).
+- Settings always defaults now (page removed). XAI selector stale-record fix; old result cleared on new submit.
