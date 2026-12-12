@@ -3,6 +3,7 @@ import math
 import re
 from functools import lru_cache
 
+import numpy as np
 import pandas as pd
 
 from core.config import HEMO, PRE
@@ -146,7 +147,7 @@ def to_frame(model_type: str, rows: list[dict], feature_order: list[str]) -> pd.
         df["PATIENT_AGE"] = df["PATIENT_AGE"].astype(float)
         df["COLLECTION_DAY"] = df["COLLECTION_DAY"].astype(int)
         df["COLLECTION_TIME"] = df["COLLECTION_TIME"].astype(int)
-        df["PATIENT_RACE"] = df["PATIENT_RACE"].astype(object).where(df["PATIENT_RACE"].notna(), None)
+        df["PATIENT_RACE"] = df["PATIENT_RACE"].astype(object).where(df["PATIENT_RACE"].notna(), np.nan)
     else:
         for c in ("needle_gauge", "difficult_venipuncture", "collection_attempts"):
             df[c] = df[c].astype(int)

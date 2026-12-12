@@ -118,10 +118,10 @@ class ModelRegistry:
                 lm.original_error = f"{lm.original_error} | compatible rebuild: {_sanitize(exc2)}"
                 log.error("No usable %s model: %s", m, lm.original_error)
                 return
+        lm.feature_order = list(lm.pipeline.feature_names_in_)
         try:
             import shap
             pre, forest = lm.pipeline.named_steps["preprocessor"], lm.pipeline.named_steps["model"]
-            lm.feature_order = list(lm.pipeline.feature_names_in_)
             lm.encoded_names = list(pre.get_feature_names_out())
             for f in lm.feature_order:
                 lm.groups[f] = [i for i, n in enumerate(lm.encoded_names)

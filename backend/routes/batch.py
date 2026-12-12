@@ -123,7 +123,10 @@ async def run(job_id: str, background: BackgroundTasks, user: dict = Depends(req
         raise HTTPException(400, "No valid rows to process")
     if registry.models[job["model_type"]].status != "ready":
         raise HTTPException(503, "Model is not ready")
-    await db.batch_jobs.update_one({"id": job_id}, {"$set": {"status": "running", "started_at": now_iso()}})
+    claimed = await db.batch_jobs.update_one({"id": job_id, "user_id": user["user_id"], "status": "validated"},
+                                             {"$set": {"status": "running", "started_at": now_iso()}})
+    if not claimed.modified_count:
+        raise HTTPException(409, "Batch is already running")
     background.add_task(_run, job_id, user["user_id"])
     return {"id": job_id, "status": "running"}
 
@@ -168,7 +171,9 @@ async def results_csv(job_id: str, user: dict = Depends(require_user)):
     keys = [f["key"] for f in features.FIELDS[job["model_type"]]]
     rows = []
     for r in job["results"]:
-        p = by_id.get(r["prediction_id"], {})
+        p = by_id.get(r["prediction_id"])
+        if p is None:
+            continue
         rows.append({"csv_row": r["row"], "prediction_id": r["prediction_id"], **p.get("inputs", {}),
                      "probability": f"{r['probability']:.6f}", "threshold": f"{p.get('threshold', 0):.6f}",
                      "predicted_label": r["predicted_label"], "risk_category": r["risk_category"]})
