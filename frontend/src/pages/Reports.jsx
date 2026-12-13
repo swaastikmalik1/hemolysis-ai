@@ -36,11 +36,10 @@ export default function Reports() {
   const done = (jobs.data || []).filter((j) => j.status === "completed");
   return (
     <>
-      <PageHeader eyebrow="Reports" title="PDF report generation"
-        description="Download polished PDF reports for individual predictions and batch analyses. Each report includes inputs, probability, threshold, SHAP chart where available, rule-based observations, review recommendation, limitations and disclaimer." />
+      <PageHeader title="Reports" />
       <div className="space-y-6">
-        <Panel title="Individual prediction reports" subtitle="30 most recent individual predictions">
-          {preds.loading ? <Loading /> : preds.error ? <ErrorState message={preds.error} /> : !preds.data.items.length ? <EmptyState title="No individual predictions" description="Run a prediction to create a report." /> : (
+        <Panel title="Individual prediction reports">
+          {preds.loading ? <Loading /> : preds.error ? <ErrorState message={preds.error} /> : !preds.data.items.length ? <EmptyState title="No individual predictions" /> : (
             <Table data-testid="reports-predictions-table">
               <TableHeader><TableRow><TableHead>Prediction</TableHead><TableHead>Created</TableHead><TableHead>Model</TableHead><TableHead className="text-right">Probability</TableHead><TableHead>Category</TableHead><TableHead /></TableRow></TableHeader>
               <TableBody>
@@ -59,8 +58,8 @@ export default function Reports() {
           )}
         </Panel>
         <PredictionDetailDialog id={openId} onClose={() => setOpenId(null)} onChanged={preds.reload} />
-        <Panel title="Batch analysis reports" subtitle="Executive summary, distribution chart and top-probability rows">
-          {jobs.loading ? <Loading /> : !done.length ? <EmptyState title="No completed batches" description="Complete a batch analysis to generate its report." /> : (
+        <Panel title="Batch analysis reports">
+          {jobs.loading ? <Loading /> : !done.length ? <EmptyState title="No completed batches" /> : (
             <Table data-testid="reports-batches-table">
               <TableHeader><TableRow><TableHead>Batch</TableHead><TableHead>Created</TableHead><TableHead>Model</TableHead><TableHead>File</TableHead><TableHead className="text-right">High / processed</TableHead><TableHead /></TableRow></TableHeader>
               <TableBody>
