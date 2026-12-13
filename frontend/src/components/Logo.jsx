@@ -11,13 +11,5 @@ export const LogoMark = ({ size = 32, className = "" }) => (
 export const Logo = ({ collapsed = false }) => (
   <div className="flex items-center gap-3" data-testid="app-logo">
     <LogoMark />
-    {!collapsed && (
-      <div className="leading-tight">
-        <div className="font-display text-[17px] font-semibold tracking-tight text-slate-900">
-          Hemolysis Analysis
-        </div>
-        <div className="text-[10.5px] text-slate-400">Blood sample quality assessment</div>
-      </div>
-    )}
   </div>
 );
