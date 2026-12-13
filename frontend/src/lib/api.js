@@ -22,25 +22,3 @@ export async function download(path, filename) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-
-export async function streamPost(path, onEvent) {
-  const res = await fetch(`${API}${path}`, { method: "POST" });
-  if (!res.ok) {
-    let msg = "Request failed";
-    try {
-      msg = (await res.json()).detail || msg;
-    } catch {}
-    throw new Error(msg);
-  }
-  const reader = res.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = "";
-  while (true) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    const events = buffer.split("\n\n");
-    buffer = events.pop();
-    for (const e of events) if (e.startsWith("data: ")) onEvent(JSON.parse(e.slice(6)));
-  }
-}

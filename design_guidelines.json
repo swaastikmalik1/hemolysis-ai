@@ -116,8 +116,7 @@
         "Universal search input for Sample ID, Tube Barcode, or Patient Encounter",
         "System status pill: 'Inference Engine v2.4: Online (94.2% ROC-AUC)' with soft emerald blinking dot",
         "Academic CSE Major Project Badge ('Academic Research Demo')",
-        "Live formatted lab timestamp (e.g. '24 Oct 2026, 14:32:08 UTC')",
-        "User profile menu with Google sign-in trigger & Clerk modal/card routing"
+        "Live formatted lab timestamp (e.g. '24 Oct 2026, 14:32:08 UTC')"
       ]
     },
     "disclaimer_banner": {
@@ -236,7 +235,6 @@
       "export-csv-results-btn",
       "pdf-generate-btn",
       "pdf-preview-modal",
-      "auth-google-signin-btn",
       "global-search-input"
     ]
   },
@@ -249,8 +247,7 @@
     "6. Include mock data generators for pre-analytical factors: Needle gauges (19G to 25G), Centrifuge RPM (1000 to 4500 RPM), Transit Duration (0.2 to 12 hours), Storage Temp (2°C to 38°C), Tourniquet time (15s to 180s), Tube types (Serum Gel, EDTA, Lithium Heparin, Sodium Citrate).",
     "7. Include a realistic interactive single-sample predictor form with instant evaluation: calculates Hemolysis Index, Risk Category, SHAP waterfall impact, AI synthesis text, and actionable Phlebotomy SOP steps.",
     "8. Add a robust Batch CSV upload feature that parses CSV files, validates headers, runs inference, displays colored badges, and allows downloading the processed report.",
-    "9. Provide a printable/downloadable Laboratory Quality PDF report preview modal with hospital/lab letterhead, barcodes, specimen timestamps, and digital technologist sign-off.",
-    "10. Wire up Google sign-in UI (Clerk-hosted modal or card view at /sign-in) and topbar profile indicator."
+    "9. Provide a printable/downloadable Laboratory Quality PDF report preview modal with hospital/lab letterhead, barcodes, specimen timestamps, and digital technologist sign-off."
   ],
   "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
     "Avoid the generic 'AI slop' aesthetic: do not use neon gradients, purple cards, or centered hero templates.",

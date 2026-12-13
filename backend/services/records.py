@@ -16,7 +16,7 @@ def new_id(prefix: str) -> str:
 
 
 async def get_settings(user_id: str) -> dict:
-    # Settings page was removed: model cut-offs and AI options always use defaults.
+    # The app uses the default model cut-offs.
     return dict(DEFAULT_SETTINGS)
 
 
@@ -37,5 +37,5 @@ def build_record(user_id: str, model_type: str, values: dict, prob: float, setti
         "predicted_label": int(prob >= thr), "risk_category": cat,
         "model_version": registry.version(model_type), "review_status": rules.review_status(cat),
         "observations": rules.observations(model_type, values), "explanation": explanation,
-        "ai_summary": None, "reviewed_at": None,
+        "reviewed_at": None,
     }

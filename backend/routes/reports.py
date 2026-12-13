@@ -3,7 +3,7 @@ import asyncio
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response
 
-from clerk_auth import require_user
+from core.auth import require_user
 from core.db import db
 from services import reports, rules
 from services.records import get_settings

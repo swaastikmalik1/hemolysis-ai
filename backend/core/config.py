@@ -23,8 +23,6 @@ DEFAULT_SETTINGS = {
     "hemolysis_moderate_cutoff": 0.20,
     "pre_threshold": 0.50,
     "pre_moderate_cutoff": 0.30,
-    "ai_summary_enabled": True,
-    "ai_summary_auto": False,
     "project_title": "AI-Based Hemolysis Detection and Blood Sample Quality Assessment for Reducing Recollection",
     "project_overview": (
         "The system uses machine learning to assess hemolysis risk and identify potentially concerning "

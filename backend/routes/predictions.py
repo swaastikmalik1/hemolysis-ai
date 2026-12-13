@@ -6,14 +6,14 @@ import logging
 import re
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from fastapi.responses import Response, StreamingResponse
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
-from clerk_auth import require_user
+from core.auth import require_user
 from core.config import MODEL_LABELS
 from core.db import db
 from routes.system import check_type
-from services import ai_summary, features, rules
+from services import features, rules
 from services.model_registry import registry
 from services.records import build_record, get_settings, new_id, now_iso
 
@@ -151,30 +151,3 @@ async def delete_prediction(pid: str, user: dict = Depends(require_user)):
         raise HTTPException(404, "Prediction not found")
     await db.review_notes.delete_many({"prediction_id": pid})
     return {"deleted": pid}
-
-
-@router.post("/predictions/{pid}/ai-summary")
-async def ai_summary_stream(pid: str, user: dict = Depends(require_user)):
-    rec = await owned(pid, user["user_id"])
-    settings = await get_settings(user["user_id"])
-    if not settings["ai_summary_enabled"]:
-        raise HTTPException(403, "AI summaries are disabled in Settings")
-
-    async def events():
-        parts = []
-        try:
-            async for delta in ai_summary.stream_summary(rec):
-                parts.append(delta)
-                yield f"data: {json.dumps({'delta': delta})}\n\n"
-            text = "".join(parts).strip()
-            summary = {"text": text, "model": f"{ai_summary.PROVIDER}/{ai_summary.MODEL}", "created_at": now_iso(), "label": "AI-generated"}
-            await db.predictions.update_one({"id": pid, "user_id": user["user_id"]}, {"$set": {"ai_summary": summary}})
-            yield f"data: {json.dumps({'done': True, 'summary': summary})}\n\n"
-        except Exception as exc:
-            log.error("AI summary failed for %s: %s", pid, exc)
-            msg = "AI summary is unavailable right now."
-            if "budget" in str(exc).lower() or "402" in str(exc):
-                msg = "AI summary unavailable: the Universal Key balance is exhausted."
-            yield f"data: {json.dumps({'error': msg})}\n\n"
-
-    return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})

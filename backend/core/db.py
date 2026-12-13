@@ -4,8 +4,9 @@ import os
 from motor.motor_asyncio import AsyncIOMotorClient
 from pymongo import ASCENDING, DESCENDING, IndexModel
 
-client = AsyncIOMotorClient(os.environ["MONGO_URL"])
-db = client[os.environ["DB_NAME"]]
+mongo_url = os.environ.get("MONGO_URL") or f"mongodb://127.0.0.1:{os.environ.get('MONGO_PORT', '27017')}"
+client = AsyncIOMotorClient(mongo_url)
+db = client[os.environ.get("DB_NAME") or "hemolysis"]
 
 INDEXES: dict[str, list[IndexModel]] = {
     "predictions": [

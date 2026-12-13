@@ -5,16 +5,14 @@ Full-stack academic healthcare AI app "HemoGuard AI" (AI-Based Hemolysis Detecti
 
 ## User choices
 - Files uploaded (zip) → integrated
-- Sign-in: Emergent-managed Google (Clerk, google only); per-user data isolation
-- AI plain-language summaries for pre-analytical results (Claude Sonnet via Emergent LLM key), labelled AI-generated
-- Storage: MongoDB (platform) instead of SQLite
+- The current app uses a single local workspace with MongoDB.
 
 ## Architecture
 FastAPI (core/, routes/, services/) + MongoDB; React (CRA, JS) + Tailwind + shadcn + Recharts; ReportLab PDFs; SHAP interventional TreeExplainer.
 Original pkl (sklearn 1.10) can't load on Python 3.11/sklearn 1.9.1 → loader tries original first, falls back to rebuild from user's training scripts (artifacts/compatible). Global SHAP precomputed offline (scripts/compute_global_shap.py).
 
 ## Implemented (2026-12-12)
-- Both prediction modules with validation, saved threshold, configurable categories, SHAP local explanations, rule-based guidance, AI summary SSE
+- Both prediction modules with validation, saved threshold, configurable categories, SHAP local explanations, rule-based guidance
 - Batch CSV validate/run/progress/results/errors CSV/templates; history with review/notes/delete/export; PDF reports (single + batch)
 - Overview KPIs/charts, analytics with filters + observed training-data rates, dataset explorer (paging, search, filters, profiles, heatmap, export, identifiers hidden), Model Info (hold-out metrics, PR/ROC, confusion matrix), Settings, About
 - Fixes after testing: race "not recorded" now imputed correctly (NaN), atomic batch run claim, results.csv skips deleted predictions, model feature order independent of SHAP setup
@@ -44,6 +42,6 @@ Original pkl (sklearn 1.10) can't load on Python 3.11/sklearn 1.9.1 → loader t
 - Backlog: analyser/cutoff snapshot per dataset for strict comparability, conflicting unit metadata per specimen, hard-delete storage files, accessible select labels, uncapped PDF tables + tracking in PDF, unit chart, drill-down from department to wards, sortable tables.
 
 ## Update 5 (2026-12-13)
-- Sign-in removed entirely (Clerk frontend + require_user now returns user_id "local"; existing records migrated to "local").
+- Sign-in was removed and existing records were migrated to the local workspace.
 - "HemoGuard AI" name removed → "Hemolysis Analysis". Model A/B labels → "Hemolysis Risk Model" / "Sample Quality Model".
 - Overview: 4 KPIs, risk distribution, model comparison chart + table; recent predictions and risk trend removed.

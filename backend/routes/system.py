@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from clerk_auth import require_user
+from core.auth import require_user
 from core.config import DEFAULT_SETTINGS, DISCLAIMER, MODEL_TYPES, ORIGINAL_DIR
 from core.db import db
 from services import datasets, features, rules
@@ -82,8 +82,6 @@ class SettingsIn(BaseModel):
     hemolysis_moderate_cutoff: float = Field(ge=0, le=1)
     pre_threshold: float = Field(gt=0, lt=1)
     pre_moderate_cutoff: float = Field(ge=0, le=1)
-    ai_summary_enabled: bool
-    ai_summary_auto: bool
     project_title: str = Field(min_length=3, max_length=200)
     project_overview: str = Field(max_length=3000)
     team_members: str = Field("", max_length=500)

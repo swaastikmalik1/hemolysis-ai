@@ -9,7 +9,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
-from clerk_auth import require_user
+from core.auth import require_user
 from core.db import db
 from services import quality as q
 from services.quality_report import quality_report
@@ -123,12 +123,12 @@ async def create_dataset(file: UploadFile = File(...), mapping: str = Form(...),
     did = str(uuid.uuid4())
     path = f"{APP_NAME}/quality/{user['user_id']}/{did}.csv"
     try:
-        stored = await run_in_threadpool(put_object, path, raw, "text/csv")
+        await run_in_threadpool(put_object, path, raw)
     except Exception as e:  # noqa: BLE001
         log.exception("storage write failed")
         raise HTTPException(502, f"Could not store the file: {type(e).__name__}")
     doc = {"id": did, "user_id": user["user_id"], "label": label, "analyser": analyser.strip()[:80],
-           "original_filename": (file.filename or "upload.csv")[:120], "storage_path": stored["path"], "size": len(raw),
+           "original_filename": (file.filename or "upload.csv")[:120], "storage_path": path, "size": len(raw),
            "mapping": m, "validation": val, "is_deleted": False, "created_at": now_iso()}
     await db.quality_datasets.insert_one(doc.copy())
     _cache[did] = (rec, val)

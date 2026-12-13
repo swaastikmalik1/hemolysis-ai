@@ -8,7 +8,7 @@ import pandas as pd
 from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import Response
 
-from clerk_auth import require_user
+from core.auth import require_user
 from core.config import BATCH_CHUNK, HEMO, MAX_BATCH_ROWS, MAX_UPLOAD_BYTES
 from core.db import db
 from routes.system import check_type

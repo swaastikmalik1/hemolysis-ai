@@ -4,7 +4,7 @@ import json
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import Response
 
-from clerk_auth import require_user
+from core.auth import require_user
 from routes.system import check_type
 from services import datasets
 

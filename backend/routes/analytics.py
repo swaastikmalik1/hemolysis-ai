@@ -3,7 +3,7 @@ import asyncio
 import pandas as pd
 from fastapi import APIRouter, Depends
 
-from clerk_auth import require_user
+from core.auth import require_user
 from core.config import HEMO, PRE
 from core.db import db
 from services import datasets, rules

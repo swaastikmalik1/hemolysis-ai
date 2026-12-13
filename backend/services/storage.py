@@ -1,27 +1,32 @@
 import os
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
-import requests
+from core.config import BASE_DIR
 
-STORAGE_BASE = (os.environ.get("INTEGRATION_PROXY_URL") or "").strip() or "https://integrations.emergentagent.com"
-STORAGE_URL = STORAGE_BASE.rstrip("/") + "/objstore/api/v1/storage"
 APP_NAME = "hemoguard-ai"
+STORAGE_DIR = Path(os.environ.get("UPLOAD_STORAGE_DIR") or BASE_DIR.parent / ".runtime" / "uploads").resolve()
 
 
-def storage_key() -> str:
-    key = os.environ.get("EMERGENT_STORAGE_KEY")
-    if not key:
-        raise RuntimeError("EMERGENT_STORAGE_KEY is not set")
-    return key
+def object_path(key: str) -> Path:
+    path = (STORAGE_DIR / key).resolve()
+    if Path(key).is_absolute() or not path.is_relative_to(STORAGE_DIR):
+        raise ValueError("Invalid upload storage path")
+    return path
 
 
-def put_object(path: str, data: bytes, content_type: str) -> dict:
-    resp = requests.put(f"{STORAGE_URL}/objects/{path}",
-                        headers={"X-Storage-Key": storage_key(), "Content-Type": content_type}, data=data, timeout=120)
-    resp.raise_for_status()
-    return resp.json()
+def put_object(key: str, data: bytes) -> None:
+    path = object_path(key)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+        staged = Path(temp.name)
+        try:
+            temp.write(data)
+            temp.close()
+            staged.replace(path)
+        finally:
+            staged.unlink(missing_ok=True)
 
 
-def get_object(path: str) -> bytes:
-    resp = requests.get(f"{STORAGE_URL}/objects/{path}", headers={"X-Storage-Key": storage_key()}, timeout=60)
-    resp.raise_for_status()
-    return resp.content
+def get_object(key: str) -> bytes:
+    return object_path(key).read_bytes()
