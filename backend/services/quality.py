@@ -325,9 +325,10 @@ def compare(prev_rec: pd.DataFrame, curr_rec: pd.DataFrame, settings: dict) -> d
     _, cs, cr = prepare(curr_rec, settings, {})
     use_rate = pr and cr
     po, co = _overall(ps, use_rate), _overall(cs, use_rate)
-    has_dept = bool(prev_rec["department"].notna().any()) and bool(curr_rec["department"].notna().any())
-    ps["department"], src = _department(ps, has_dept, unit_names)
-    cs["department"], _ = _department(cs, has_dept, unit_names)
+    ps["department"], src = _department(ps, bool(prev_rec["department"].notna().any()), unit_names)
+    cs["department"], src2 = _department(cs, bool(curr_rec["department"].notna().any()), unit_names)
+    if src != src2:
+        raise ValueError(f"The periods define departments differently ({src} vs {src2}) and are not comparable")
     rows = []
     for name in sorted(set(ps["department"].dropna()) & set(cs["department"].dropna())):
         a = _stats(ps[ps["department"] == name], use_rate, 0, min_n)

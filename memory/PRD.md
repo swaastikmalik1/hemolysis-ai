@@ -42,3 +42,8 @@ Original pkl (sklearn 1.10) can't load on Python 3.11/sklearn 1.9.1 → loader t
 ## Update 4 (2026-12-12) — Model A → ReCollect AI Hospital Hemolysis Quality Intelligence
 - Replaced redraw/cost/collector version. /predict: CSV upload (object storage, per-user datasets, mapping, validation), HI settings (no default cutoff, test-specific cutoffs, min specimens, unit names/departments), overview KPIs, department/unit/service/encounter/test analysis with Wilson CI, findings, period tracking (analyser check), PDF report. Backend: services/quality.py, quality_report.py, storage.py, routes/quality.py.
 - Backlog: analyser/cutoff snapshot per dataset for strict comparability, conflicting unit metadata per specimen, hard-delete storage files, accessible select labels, uncapped PDF tables + tracking in PDF, unit chart, drill-down from department to wards, sortable tables.
+
+## Update 5 (2026-12-13)
+- Sign-in removed entirely (Clerk frontend + require_user now returns user_id "local"; existing records migrated to "local").
+- "HemoGuard AI" name removed → "Hemolysis Analysis". Model A/B labels → "Hemolysis Risk Model" / "Sample Quality Model".
+- Overview: 4 KPIs, risk distribution, model comparison chart + table; recent predictions and risk trend removed.

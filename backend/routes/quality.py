@@ -194,7 +194,10 @@ async def compare(body: CompareBody, user: dict = Depends(require_user)):
         raise HTTPException(422, f"Periods use different analysers / HI methods ({a['analyser']} vs {b['analyser']}) and are not comparable")
     settings = await _settings(user["user_id"])
     (pr, _), (cr, _) = await _records(a), await _records(b)
-    res = await asyncio.to_thread(q.compare, pr, cr, settings)
+    try:
+        res = await asyncio.to_thread(q.compare, pr, cr, settings)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
     return {"previous": {"id": a["id"], "label": a["label"]}, "current": {"id": b["id"], "label": b["label"]}, **res}
 
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import PredictionDetailDialog from "@/components/PredictionDetailDialog";
 import { FileText, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,7 @@ const PdfButton = ({ path, name, testId }) => {
 };
 
 export default function Reports() {
+  const [openId, setOpenId] = useState(null);
   const preds = useApi("/predictions", { source: "single", page_size: 30 });
   const jobs = useApi("/batch");
   const done = (jobs.data || []).filter((j) => j.status === "completed");
@@ -43,19 +45,20 @@ export default function Reports() {
               <TableHeader><TableRow><TableHead>Prediction</TableHead><TableHead>Created</TableHead><TableHead>Model</TableHead><TableHead className="text-right">Probability</TableHead><TableHead>Category</TableHead><TableHead /></TableRow></TableHeader>
               <TableBody>
                 {preds.data.items.map((p) => (
-                  <TableRow key={p.id}>
+                  <TableRow key={p.id} className="cursor-pointer" onClick={() => setOpenId(p.id)} data-testid={`report-row-${p.id}`}>
                     <TableCell className="font-mono text-xs">{p.id}</TableCell>
                     <TableCell className="text-xs text-slate-500">{fmtDate(p.created_at)}</TableCell>
                     <TableCell className="text-xs">{MODEL_NAMES[p.model_type]}</TableCell>
                     <TableCell className="text-right">{pct(p.probability, 2)}</TableCell>
                     <TableCell><RiskBadge category={p.risk_category} /></TableCell>
-                    <TableCell className="text-right"><PdfButton path={`/reports/prediction/${p.id}`} name={`report_${p.id}.pdf`} testId={`report-pdf-${p.id}`} /></TableCell>
+                    <TableCell className="text-right" onClick={(e) => e.stopPropagation()}><PdfButton path={`/reports/prediction/${p.id}`} name={`report_${p.id}.pdf`} testId={`report-pdf-${p.id}`} /></TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
           )}
         </Panel>
+        <PredictionDetailDialog id={openId} onClose={() => setOpenId(null)} onChanged={preds.reload} />
         <Panel title="Batch analysis reports" subtitle="Executive summary, distribution chart and top-probability rows">
           {jobs.loading ? <Loading /> : !done.length ? <EmptyState title="No completed batches" description="Complete a batch analysis to generate its report." /> : (
             <Table data-testid="reports-batches-table">
