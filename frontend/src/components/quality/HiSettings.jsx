@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { api, errMsg } from "@/lib/api";
 import { Pick } from "./shared";
+import { Panel } from "@/components/common";
 
 export default function HiSettings({ settings, orderables, onSaved }) {
   const [glob, setGlob] = useState("");
@@ -43,13 +44,8 @@ export default function HiSettings({ settings, orderables, onSaved }) {
   };
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-6" data-testid="hi-settings">
-      <h2 className="text-base font-semibold text-slate-900">HI settings</h2>
-      <p className="mt-1 text-xs text-slate-500">
-        Enter your laboratory-approved hemolysis index cutoff. A specimen is hemolysis-positive when any of its results is at or above the applicable cutoff.
-        Test-specific cutoffs override the general cutoff. With no cutoff, the dashboard compares average HI only.
-      </p>
-      <div className="mt-4 flex flex-wrap items-end gap-4">
+    <Panel title="HI settings" testId="hi-settings">
+      <div className="flex flex-wrap items-end gap-4">
         <div className="w-48"><Label htmlFor="hi-cutoff" className="text-xs">General HI cutoff (≥)</Label>
           <Input id="hi-cutoff" type="number" min="0" value={glob} onChange={(e) => setGlob(e.target.value)} placeholder="Not configured" className="mt-1 h-9" data-testid="hi-cutoff-input" /></div>
         <div className="w-48"><Label htmlFor="min-n" className="text-xs">Minimum specimens per group</Label>
@@ -76,6 +72,6 @@ export default function HiSettings({ settings, orderables, onSaved }) {
         )}
       </div>
       <Button onClick={save} disabled={busy} className="mt-5 bg-slate-900 hover:bg-slate-800" data-testid="hi-settings-save">{busy ? "Saving…" : "Save settings"}</Button>
-    </div>
+    </Panel>
   );
 }

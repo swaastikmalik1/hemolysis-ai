@@ -1,22 +1,14 @@
 import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { Panel } from "@/components/common";
 
 export const pct = (v, d = 1) => (v === null || v === undefined ? "—" : `${(v * 100).toFixed(d)}%`);
 export const num = (v) => (v === null || v === undefined ? "—" : Number(v).toLocaleString());
 export const hi = (v) => (v === null || v === undefined ? "—" : Number(v).toFixed(1));
 
-export const Section = ({ n, title, note, action, children, testId }) => (
-  <section className="rounded-lg border border-slate-200 bg-white p-6" data-testid={testId}>
-    <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-      <div>
-        <h2 className="text-base font-semibold text-slate-900">{n}. {title}</h2>
-        {note && <p className="mt-1 text-xs text-slate-500">{note}</p>}
-      </div>
-      {action}
-    </div>
-    {children}
-  </section>
+export const Section = ({ title, action, children, testId }) => (
+  <Panel title={title} action={action} testId={testId}>{children}</Panel>
 );
 
 const STATUS = {

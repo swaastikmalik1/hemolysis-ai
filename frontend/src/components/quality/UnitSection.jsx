@@ -30,7 +30,6 @@ const NamesDialog = ({ open, onOpenChange, codes, settings, onSaved }) => {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl bg-white">
         <DialogHeader><DialogTitle>Unit names and departments</DialogTitle></DialogHeader>
-        <p className="text-xs text-slate-500">Give unit codes your hospital's ward names. If you add departments here and your file has no department column, department analysis uses this mapping.</p>
         <div className="max-h-[55vh] overflow-y-auto">
           <table className="w-full text-sm">
             <thead><tr className="text-left text-xs text-slate-500"><th className="py-2">Unit code</th><th>Ward / unit name</th><th>Department</th></tr></thead>
@@ -65,7 +64,7 @@ export default function UnitSection({ block, useRate, codes, settings, onSetting
   const high = block.rows.filter((r) => r.status === "Higher than hospital average").length;
 
   return (
-    <Section n={4} title="Nursing Unit / Ward Analysis" testId="section-units"
+    <Section title="Nursing Unit / Ward Analysis" testId="section-units"
       note={`${block.rows.length} units · ${high} require further quality investigation (observed level above the hospital average beyond statistical uncertainty).${block.missing ? ` ${block.missing.toLocaleString()} specimens have no unit recorded.` : ""}`}
       action={<Button variant="outline" size="sm" onClick={() => setOpen(true)} data-testid="edit-unit-names">Edit unit names</Button>}>
       <div className="mb-3 flex flex-wrap items-center gap-3">
