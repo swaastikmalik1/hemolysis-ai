@@ -18,7 +18,7 @@ export const GroupSection = ({ title, note, block, useRate, avg, label, testId }
     note={[note, block.missing ? `${block.missing.toLocaleString()} specimens without a value are excluded.` : ""].filter(Boolean).join(" ")}>
     {block.rows.length ? (
       <>
-        <SimpleBar rows={block.rows.slice(0, 12)} useRate={useRate} avg={avg} testId={`${testId}-chart`} />
+        <SimpleBar rows={block.rows.slice(0, 10)} useRate={useRate} avg={avg} testId={`${testId}-chart`} />
         <div className="mt-4"><GroupTable rows={block.rows} useRate={useRate} label={label} testId={`${testId}-table`} /></div>
       </>
     ) : <p className="text-sm text-slate-400">This column is not available in the dataset.</p>}
@@ -30,7 +30,7 @@ export const EncounterSection = ({ block, useRate, avg }) => (
     note={block.missing ? `${block.missing.toLocaleString()} specimens without an encounter type are excluded.` : ""}>
     {!block.rows.length ? <p className="text-sm text-slate-400">This column is not available in the dataset.</p> : (
       <>
-        <SimpleBar rows={block.rows} useRate={useRate} avg={avg} height={220} testId="encounter-chart" />
+        <SimpleBar rows={block.rows} useRate={useRate} avg={avg} testId="encounter-chart" />
         <GroupTable rows={block.rows} useRate={useRate} label="Encounter type" testId="encounter-table" />
       </>
     )}

@@ -1,4 +1,4 @@
-import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { Panel } from "@/components/common";
@@ -53,21 +53,22 @@ export const GroupTable = ({ rows, useRate, label, testId }) => (
   </div>
 );
 
-export const SimpleBar = ({ rows, useRate, avg, height = 260, testId }) => {
-  const data = rows.filter((r) => !useRate || r.rate !== null).map((r) => ({ name: r.name, value: useRate ? +((r.rate ?? 0) * 100).toFixed(2) : +r.mean_hi.toFixed(2), n: r.specimens }));
+const axis = { fontSize: 11, fill: "#64748B" };
+
+export const SimpleBar = ({ rows, useRate, avg, testId }) => {
+  const data = rows.filter((r) => !useRate || r.rate !== null)
+    .map((r) => ({ name: r.name, value: useRate ? +((r.rate ?? 0) * 100).toFixed(2) : +r.mean_hi.toFixed(2), n: r.specimens }));
   const unit = useRate ? "%" : "";
   return (
-    <div style={{ height }} data-testid={testId}>
+    <div style={{ height: Math.max(160, data.length * 34 + 40) }} data-testid={testId}>
       <ResponsiveContainer>
-        <BarChart data={data} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
-          <CartesianGrid stroke="#F1F5F9" vertical={false} />
-          <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#475569" }} tickLine={false} axisLine={{ stroke: "#E2E8F0" }} interval={0}
-            {...(data.length > 5 ? { angle: -25, textAnchor: "end", height: 70 } : {})} />
-          <YAxis tick={{ fontSize: 11, fill: "#64748B" }} tickLine={false} axisLine={false} unit={unit} />
-          <Tooltip cursor={{ fill: "#F8FAFC" }} contentStyle={{ borderRadius: 6, border: "1px solid #E2E8F0", fontSize: 12 }}
-            formatter={(v, _k, p) => [`${v}${unit} · ${p.payload.n.toLocaleString()} specimens`, useRate ? "Observed rate" : "Average HI"]} />
-          <ReferenceLine y={avg} stroke="#E11D48" strokeDasharray="4 4" label={{ value: "Hospital average", position: "insideTopRight", fontSize: 10, fill: "#E11D48" }} />
-          <Bar dataKey="value" fill="#334155" radius={[3, 3, 0, 0]} maxBarSize={48} isAnimationActive={false} />
+        <BarChart data={data} layout="vertical" margin={{ top: 4, right: 16, left: 0, bottom: 0 }}>
+          <XAxis type="number" tick={axis} tickLine={false} axisLine={false} unit={unit} />
+          <YAxis type="category" dataKey="name" tick={axis} tickLine={false} axisLine={false} width={170} />
+          <Tooltip cursor={{ fill: "#F8FAFC" }} contentStyle={{ borderRadius: 8, border: "1px solid #E2E8F0", fontSize: 12 }}
+            formatter={(v, _k, p) => [`${v}${unit} (${p.payload.n.toLocaleString()} specimens)`, useRate ? "Hemolysis rate" : "Average HI"]} />
+          <ReferenceLine x={avg} stroke="#E11D48" strokeDasharray="4 4" />
+          <Bar dataKey="value" fill="#0F172A" radius={[0, 4, 4, 0]} barSize={14} isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
     </div>
