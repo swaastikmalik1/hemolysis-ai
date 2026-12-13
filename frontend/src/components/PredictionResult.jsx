@@ -6,7 +6,7 @@ import { AiSummary } from "@/components/AiSummary";
 import { RiskGauge } from "@/charts/RiskGauge";
 import { ShapBar } from "@/charts/Shap";
 import { download, errMsg } from "@/lib/api";
-import { fmtValue, pct } from "@/lib/format";
+import { pct } from "@/lib/format";
 
 const Row = ({ k, v, testId }) => (
   <div className="flex items-center justify-between gap-4 border-b border-slate-100 py-2.5 text-sm last:border-0">
@@ -40,9 +40,6 @@ export const Observations = ({ items }) => (
 
 export default function PredictionResult({ result, aiEnabled = false, aiAuto = false }) {
   const expl = result.explanation;
-  const shown = expl ? expl.contributions.filter((c) => !c.sensitive) : [];
-  const up = shown.filter((c) => c.contribution > 0).slice(0, 3);
-  const down = shown.filter((c) => c.contribution < 0).slice(0, 3);
   const pdf = async () => {
     try {
       await download(`/reports/prediction/${result.id}`, `report_${result.id}.pdf`);
@@ -71,19 +68,7 @@ export default function PredictionResult({ result, aiEnabled = false, aiAuto = f
 
       {expl && (
         <Panel title="Why this result" testId="local-explanation-panel">
-          <div className="mb-5 grid gap-4 sm:grid-cols-2 text-sm" data-testid="top-factors-text">
-            <div><div className="mb-1 font-medium text-rose-700">Increased risk</div>
-              {up.length ? up.map((c) => <div key={c.feature} className="text-slate-700">{c.label}: {fmtValue(c.feature, c.value)}</div>) : <div className="text-slate-400">None</div>}</div>
-            <div><div className="mb-1 font-medium text-sky-700">Decreased risk</div>
-              {down.length ? down.map((c) => <div key={c.feature} className="text-slate-700">{c.label}: {fmtValue(c.feature, c.value)}</div>) : <div className="text-slate-400">None</div>}</div>
-          </div>
           <ShapBar contributions={expl.contributions} />
-        </Panel>
-      )}
-
-      {(result.observations || []).length > 0 && (
-        <Panel testId="observations-panel">
-          <Observations items={result.observations} />
         </Panel>
       )}
 
