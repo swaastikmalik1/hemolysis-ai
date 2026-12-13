@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ErrorState, Loading, PageHeader } from "@/components/common";
 import HiSettings from "@/components/quality/HiSettings";
-import { EncounterSection, Findings, GroupSection, Overview, TestSection, Tracking } from "@/components/quality/Sections";
+import { EncounterSection, Findings, GroupSection, Overview, TestSection } from "@/components/quality/Sections";
 import UnitSection from "@/components/quality/UnitSection";
 import UploadSection from "@/components/quality/UploadSection";
 import { Pick } from "@/components/quality/shared";
@@ -105,7 +105,6 @@ export default function HospitalQuality() {
           <Findings items={res.findings} />
         </div>
       )}
-      <Tracking datasets={datasets} settingsKey={JSON.stringify(settings)} />
     </div>
   );
 }

@@ -1,9 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Activity, AlertOctagon, Gauge, Percent } from "lucide-react";
 import { StatCard } from "@/components/common";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { api, errMsg } from "@/lib/api";
 import { GroupTable, Pick, Section, SimpleBar, Status, Td, Th, hi, num, pct } from "./shared";
 
 export const Overview = ({ o, useRate }) => (
@@ -79,64 +77,6 @@ export const Findings = ({ items }) => {
           ))}
           {items.length > 6 && <Button variant="outline" size="sm" onClick={() => setAll(!all)} data-testid="findings-toggle">{all ? "Show fewer" : `Show all ${items.length} findings`}</Button>}
         </div>
-      )}
-    </Section>
-  );
-};
-
-const fmt = (v, useRate) => (useRate ? pct(v) : hi(v));
-const diff = (r, useRate) => (r.diff === null ? "—" : useRate ? `${r.diff > 0 ? "+" : ""}${(r.diff * 100).toFixed(1)} pts` : `${r.diff > 0 ? "+" : ""}${r.diff.toFixed(1)}`);
-const TONE = { Improved: "text-emerald-700 font-medium", Worsened: "text-rose-700 font-medium", "No clear change": "text-slate-600", "Too few specimens": "text-slate-400" };
-
-export const Tracking = ({ datasets, settingsKey }) => {
-  const own = datasets.filter((d) => !d.demo);
-  const [prev, setPrev] = useState("");
-  const [curr, setCurr] = useState("");
-  const [res, setRes] = useState(null);
-  const [busy, setBusy] = useState(false);
-  useEffect(() => { setRes(null); }, [settingsKey, datasets]);
-  const run = async () => {
-    setBusy(true);
-    setRes(null);
-    try {
-      const { data } = await api.post("/quality/compare", { previous_id: prev, current_id: curr });
-      setRes(data);
-    } catch (e) {
-      toast.error(errMsg(e));
-    } finally {
-      setBusy(false);
-    }
-  };
-  const opts = own.map((d) => ({ value: d.id, label: `${d.label}${d.analyser ? ` · ${d.analyser}` : ""}` }));
-  const Row = ({ name, r, u }) => (
-    <tr data-testid="tracking-row">
-      <Td>{name}</Td><Td right>{fmt(r.prev, u)} <span className="text-xs text-slate-400">n={num(r.prev_n)}</span></Td>
-      <Td right>{fmt(r.curr, u)} <span className="text-xs text-slate-400">n={num(r.curr_n)}</span></Td>
-      <Td right>{diff(r, u)}</Td><Td><span className={`text-xs ${TONE[r.status]}`}>{r.status}</span></Td>
-    </tr>
-  );
-  return (
-    <Section title="Quality Improvement Tracking" testId="section-tracking"
-      note="Compare two uploaded periods using the same HI settings. Periods recorded with different analysers / HI methods are not compared. A change counts as improved or worsened only when its 95% confidence interval excludes zero.">
-      {own.length < 2 ? <p className="text-sm text-slate-500">Upload at least two periods (for example two months or quarters) to compare them.</p> : (
-        <>
-          <div className="flex flex-wrap items-end gap-3">
-            <Pick label="Previous period" value={prev} allLabel={null} options={opts} onChange={(v) => { setPrev(v); setRes(null); }} testId="tracking-prev" className="min-w-[220px]" />
-            <Pick label="Current period" value={curr} allLabel={null} options={opts} onChange={(v) => { setCurr(v); setRes(null); }} testId="tracking-curr" className="min-w-[220px]" />
-            <Button onClick={run} disabled={!prev || !curr || prev === curr || busy} className="h-9 bg-slate-900 hover:bg-slate-800" data-testid="tracking-run">{busy ? "Comparing…" : "Compare"}</Button>
-          </div>
-          {res && (
-            <div className="mt-5 overflow-x-auto">
-              <table className="w-full text-sm" data-testid="tracking-table">
-                <thead><tr><Th>{res.use_rate ? "Observed hemolysis rate" : "Average HI"}</Th><Th right>{res.previous.label}</Th><Th right>{res.current.label}</Th><Th right>Change</Th><Th>Result</Th></tr></thead>
-                <tbody>
-                  <Row name="Whole hospital" r={res.overall} u={res.use_rate} />
-                  {res.departments.map((d) => <Row key={d.name} name={d.name} r={d} u={res.use_rate} />)}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </>
       )}
     </Section>
   );

@@ -39,7 +39,6 @@ export default function UploadSection({ fields, datasets, selected, onSelect, on
   const [info, setInfo] = useState(null);
   const [mapping, setMapping] = useState({});
   const [label, setLabel] = useState("");
-  const [analyser, setAnalyser] = useState("");
   const [busy, setBusy] = useState(false);
 
   const pick = async (f) => {
@@ -68,7 +67,6 @@ export default function UploadSection({ fields, datasets, selected, onSelect, on
       fd.append("file", file);
       fd.append("mapping", JSON.stringify(mapping));
       fd.append("label", label);
-      fd.append("analyser", analyser);
       const { data } = await api.post("/quality/datasets", fd);
       toast.success(`Uploaded ${data.validation.accepted_records.toLocaleString()} records`);
       setFile(null);
@@ -97,8 +95,6 @@ export default function UploadSection({ fields, datasets, selected, onSelect, on
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div><Label htmlFor="ds-label" className="text-xs">Period / dataset label *</Label>
               <Input id="ds-label" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. Q1 2026" className="mt-1 h-9" data-testid="dataset-label-input" /></div>
-            <div><Label htmlFor="ds-analyser" className="text-xs">Analyser / HI method</Label>
-              <Input id="ds-analyser" value={analyser} onChange={(e) => setAnalyser(e.target.value)} placeholder="Optional" className="mt-1 h-9" data-testid="dataset-analyser-input" /></div>
           </div>
           <div className="flex gap-2">
             <Button onClick={save} disabled={busy || !mapping.specimen_id || !mapping.hemolysis_index || !label.trim()} className="bg-slate-900 hover:bg-slate-800" data-testid="dataset-save-button">
