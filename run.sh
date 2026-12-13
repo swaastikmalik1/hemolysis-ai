@@ -1,17 +1,29 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+cd -- "$(dirname "${BASH_SOURCE[0]}")"
 
 fail() {
   printf '%s\n' "$*" >&2
   exit 1
 }
 
-for cmd in python3 node curl setsid flock sha256sum; do
+python_cmd=python3
+if command -v python3.12 >/dev/null; then
+  python_cmd=python3.12
+fi
+for cmd in "$python_cmd" node curl; do
   command -v "$cmd" >/dev/null || fail "Required command not found: $cmd"
 done
-python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))' || fail "Python 3.12 or newer is required."
+"$python_cmd" - <<'PY'
+import platform
+import sys
+
+if sys.version_info < (3, 12):
+    sys.exit("Python 3.12 or newer is required.")
+if sys.platform == "darwin" and platform.machine() == "x86_64" and sys.version_info >= (3, 14):
+    sys.exit("An Intel Mac requires Python 3.12 or 3.13 for the model dependencies.")
+PY
 node -e '
   const [major, minor] = process.versions.node.split(".").map(Number);
   const supported = major >= 22 || (major === 21 && minor >= 1) || (major === 20 && minor >= 9);
@@ -32,12 +44,18 @@ frontend_url="http://127.0.0.1:$frontend_port"
 backend_url="http://127.0.0.1:$backend_port"
 
 mkdir -p .runtime
-exec 9>.runtime/run.lock
-flock -n 9 || fail "The project is already running from this checkout."
+exec 9>>.runtime/run.lock
 
-python3 - "$frontend_port" "$backend_port" <<'PY'
+"$python_cmd" - "$frontend_port" "$backend_port" <<'PY'
+import fcntl
 import socket
 import sys
+
+# The shell holds the same file descriptor until the launcher exits.
+try:
+    fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except BlockingIOError:
+    sys.exit("The project is already running from this checkout.")
 
 if sys.argv[1] == sys.argv[2]:
     sys.exit("The frontend and backend ports must be different.")
@@ -58,9 +76,9 @@ PY
 
 python=backend/.venv/bin/python
 if [[ ! -x "$python" ]]; then
-  python3 -m venv backend/.venv
+  "$python_cmd" -m venv backend/.venv
 fi
-requirements=$(sha256sum backend/requirements.txt)
+requirements=$("$python" -c 'import hashlib; from pathlib import Path; print(hashlib.sha256(Path("backend/requirements.txt").read_bytes()).hexdigest())')
 installed=backend/.venv/.requirements
 if [[ ! -f "$installed" || "$(<"$installed")" != "$requirements" ]]; then
   "$python" -m pip install --disable-pip-version-check -r backend/requirements.txt
@@ -68,13 +86,16 @@ if [[ ! -f "$installed" || "$(<"$installed")" != "$requirements" ]]; then
 fi
 (cd frontend && "${yarn_cmd[@]}" install --frozen-lockfile --non-interactive)
 
-pids=()
+backend_pid=
+frontend_pid=
 managed_mongo=false
 cleanup() {
-  for pid in "${pids[@]}"; do
+  for pid in "$backend_pid" "$frontend_pid"; do
+    [[ -n "$pid" ]] || continue
     kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null || true
   done
-  for pid in "${pids[@]}"; do
+  for pid in "$backend_pid" "$frontend_pid"; do
+    [[ -n "$pid" ]] || continue
     wait "$pid" 2>/dev/null || true
   done
   if $managed_mongo; then
@@ -95,22 +116,25 @@ if [[ "$has_mongo_url" == False ]]; then
   docker compose --progress plain up --detach --wait --wait-timeout 90 mongo
 fi
 
-(cd backend && exec setsid .venv/bin/python -m uvicorn server:app --host 127.0.0.1 --port "$backend_port") 9>&- &
-pids+=("$!")
+new_session=("$python_cmd" -c 'import os, sys; os.setsid(); os.execvp(sys.argv[1], sys.argv[1:])')
+(cd backend && exec "${new_session[@]}" .venv/bin/python -m uvicorn server:app --host 127.0.0.1 --port "$backend_port") 9>&- &
+backend_pid=$!
 (cd frontend && export HOST=127.0.0.1 PORT="$frontend_port" BROWSER=none REACT_APP_BACKEND_URL="$backend_url"
-  exec setsid "${yarn_cmd[@]}" start) 9>&- &
-pids+=("$!")
+  exec "${new_session[@]}" "${yarn_cmd[@]}" start) 9>&- &
+frontend_pid=$!
 
 printf 'Waiting for the app and prediction models to load.\n'
 for ((attempt = 0; attempt < 180; attempt++)); do
-  kill -0 "${pids[@]}" 2>/dev/null || fail "A service exited during startup. See its output above."
+  kill -0 "$backend_pid" "$frontend_pid" 2>/dev/null || fail "A service exited during startup. See its output above."
   if health=$(curl --noproxy '*' --fail --silent --max-time 2 "$backend_url/api/health"); then
     case "$("$python" -c 'import json, sys; data = json.load(sys.stdin); print(" ".join(data["models"].values()))' <<<"$health")" in
       *unavailable*) fail "A prediction model could not load. See the backend output above." ;;
       "ready ready")
         if curl --noproxy '*' --fail --silent --max-time 2 "$frontend_url/" >/dev/null; then
           printf '\nApp is ready at %s\nAPI docs are at %s/docs\nPress Ctrl+C to stop.\n\n' "$frontend_url" "$backend_url"
-          wait -n "${pids[@]}" || true
+          while kill -0 "$backend_pid" "$frontend_pid" 2>/dev/null; do
+            sleep 1
+          done
           fail "A service stopped. See its output above."
         fi
         ;;

@@ -10,7 +10,7 @@
 
 ## Run locally
 
-On Linux, use Python 3.12 with `venv`, Node.js 20.9 or newer with Corepack or Yarn Classic, and a running Docker Engine with Docker Compose.
+The launcher supports Linux and macOS (Apple silicon and Intel). Use Python 3.12 with `venv`, Node.js 20.9 or newer with Corepack or Yarn Classic, and a running Docker Engine with Docker Compose. On macOS, start [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/) before running the script. The launcher works with the Bash supplied by macOS.
 
 ```bash
 ./run.sh
