@@ -16,7 +16,7 @@ MODEL_TYPES = (HEMO, PRE)
 
 MODEL_LABELS = {
     HEMO: "Hemolysis Risk Model",
-    PRE: "Sample Quality Model",
+    PRE: "Pre-Analytical Factors",
 }
 
 DEFAULT_SETTINGS = {

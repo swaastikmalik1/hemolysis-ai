@@ -5,7 +5,7 @@ export const fmtDate = (iso) =>
 
 export const MODEL_NAMES = {
   hemolysis: "Hemolysis Risk Model",
-  pre_analytical: "Sample Quality Model",
+  pre_analytical: "Pre-Analytical Factors",
 };
 
 export const CATEGORY_STYLES = {

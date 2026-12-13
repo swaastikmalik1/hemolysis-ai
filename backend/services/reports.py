@@ -23,7 +23,7 @@ SOFT = colors.HexColor("#F8FAFC")
 
 LIMITATIONS = [
     "The Hemolysis Risk Model was trained on a single retrospective dataset; its hold-out ROC-AUC is modest and results may not generalise to other laboratories.",
-    "The Sample Quality Model was trained on synthetic (simulated) data and has no independent evaluation; its outputs are illustrative only.",
+    "The Pre-Analytical Factors model was trained on synthetic (simulated) data and has no independent evaluation; its outputs are illustrative only.",
     "Risk categories are configurable cut-offs chosen for demonstration and are not clinically validated.",
     "SHAP values describe how the model used each input, not causal effects. Demographic attributes are not interpreted as causes.",
 ]
