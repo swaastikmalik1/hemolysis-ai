@@ -13,7 +13,6 @@ from fastapi import FastAPI, Request  # noqa: E402
 from fastapi.responses import JSONResponse  # noqa: E402
 from starlette.middleware.cors import CORSMiddleware  # noqa: E402
 
-from clerk_auth import clerk_router  # noqa: E402
 from core.db import client, ensure_indexes  # noqa: E402
 from routes import analytics, batch, datasets, predictions, quality, reports, system  # noqa: E402
 from services.model_registry import registry  # noqa: E402
@@ -21,8 +20,7 @@ from services.model_registry import registry  # noqa: E402
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 logger = logging.getLogger("hemoguard")
 
-app = FastAPI(title="HemoGuard AI API", version="1.0.0")
-app.include_router(clerk_router)
+app = FastAPI(title="Hemolysis Analysis API", version="1.0.0")
 app.include_router(system.public)
 for r in (system.router, predictions.router, batch.router, analytics.router, datasets.router, reports.router, quality.router):
     app.include_router(r)

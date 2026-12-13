@@ -2,19 +2,7 @@ import axios from "axios";
 
 export const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
-let tokenGetter = null;
-export const setTokenGetter = (fn) => {
-  tokenGetter = fn;
-};
-
 export const api = axios.create({ baseURL: API });
-api.interceptors.request.use(async (config) => {
-  if (tokenGetter) {
-    const t = await tokenGetter();
-    if (t) config.headers.Authorization = `Bearer ${t}`;
-  }
-  return config;
-});
 
 export const errMsg = (e) => {
   const d = e?.response?.data?.detail;
@@ -36,8 +24,7 @@ export async function download(path, filename) {
 }
 
 export async function streamPost(path, onEvent) {
-  const t = tokenGetter ? await tokenGetter() : null;
-  const res = await fetch(`${API}${path}`, { method: "POST", headers: { Authorization: `Bearer ${t}` } });
+  const res = await fetch(`${API}${path}`, { method: "POST" });
   if (!res.ok) {
     let msg = "Request failed";
     try {

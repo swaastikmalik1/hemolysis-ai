@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useUser } from "@clerk/react";
 import { CheckCircle2, Download, Loader2, RotateCcw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -21,13 +20,13 @@ const Field = ({ k, v }) => (
 );
 
 const Body = ({ id, onChanged, onDeleted }) => {
-  const { user } = useUser();
+
   const { data, loading, error, setData } = useApi(`/predictions/${id}`);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   if (loading) return <Loading />;
   if (error) return <ErrorState message={error} />;
-  const author = user?.fullName || user?.primaryEmailAddress?.emailAddress || "Reviewer";
+  const author = "Reviewer";
 
   const review = async (status) => {
     setBusy(true);
@@ -101,7 +100,7 @@ const Body = ({ id, onChanged, onDeleted }) => {
           ) : (
             <Button size="sm" variant="outline" className="rounded-full" onClick={() => review("Pending review")} disabled={busy} data-testid="reopen-review-btn"><RotateCcw className="mr-1.5 h-3.5 w-3.5" />Reopen review</Button>
           )}
-          <Button size="sm" variant="outline" className="rounded-full" onClick={() => download(`/reports/prediction/${id}`, `HemoGuard_${id}.pdf`).catch((e) => toast.error(errMsg(e)))} data-testid="detail-pdf-btn"><Download className="mr-1.5 h-3.5 w-3.5" />PDF</Button>
+          <Button size="sm" variant="outline" className="rounded-full" onClick={() => download(`/reports/prediction/${id}`, `report_${id}.pdf`).catch((e) => toast.error(errMsg(e)))} data-testid="detail-pdf-btn"><Download className="mr-1.5 h-3.5 w-3.5" />PDF</Button>
           <div className="ml-auto">
             <ConfirmButton title="Delete this prediction?" description="The record and its review notes will be permanently removed." testId="detail-delete-btn"
               onConfirm={async () => { try { await api.delete(`/predictions/${id}`); toast.success("Prediction deleted"); onDeleted(); } catch (e) { toast.error(errMsg(e)); } }}>

@@ -151,7 +151,7 @@ export default function BatchAnalysis() {
       <PageHeader eyebrow="Batch analysis" title="Batch CSV predictions" />
       <div className="space-y-6">
         <Panel title="1 · Choose model and upload" subtitle={`CSV only · max ${MAX_MB} MB · max 5,000 rows`}
-          action={<Button size="sm" variant="outline" className="rounded-full text-xs" onClick={() => dl(`/batch/template/${modelType}`, `hemoguard_${modelType}_template.csv`)} data-testid="csv-template-download-btn"><Download className="mr-1.5 h-3.5 w-3.5" />Sample template</Button>}>
+          action={<Button size="sm" variant="outline" className="rounded-full text-xs" onClick={() => dl(`/batch/template/${modelType}`, `${modelType}_template.csv`)} data-testid="csv-template-download-btn"><Download className="mr-1.5 h-3.5 w-3.5" />Sample template</Button>}>
           <Tabs value={modelType} onValueChange={(v) => { setModelType(v); reset(); }}>
             <TabsList className="mb-5" data-testid="batch-model-tabs">
               <TabsTrigger value="hemolysis" data-testid="batch-model-hemolysis">{MODEL_NAMES.hemolysis}</TabsTrigger>
@@ -219,7 +219,7 @@ export default function BatchAnalysis() {
               {job.status === "completed" && (
                 <>
                   <Button variant="outline" className="rounded-full" onClick={() => dl(`/batch/${job.id}/results.csv`, `${job.id}_predictions.csv`)} data-testid="export-csv-results-btn"><FileSpreadsheet className="mr-2 h-4 w-4" />Download predictions CSV</Button>
-                  <Button variant="outline" className="rounded-full" onClick={() => dl(`/reports/batch/${job.id}`, `HemoGuard_${job.id}.pdf`)} data-testid="batch-pdf-btn"><FileText className="mr-2 h-4 w-4" />Batch PDF report</Button>
+                  <Button variant="outline" className="rounded-full" onClick={() => dl(`/reports/batch/${job.id}`, `report_${job.id}.pdf`)} data-testid="batch-pdf-btn"><FileText className="mr-2 h-4 w-4" />Batch PDF report</Button>
                 </>
               )}
               {job.status === "failed" && <Tag tone="rose">Failed</Tag>}

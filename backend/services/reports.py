@@ -22,8 +22,8 @@ LINE = colors.HexColor("#E2E8F0")
 SOFT = colors.HexColor("#F8FAFC")
 
 LIMITATIONS = [
-    "Model A was trained on a single retrospective dataset; its hold-out ROC-AUC is modest and results may not generalise to other laboratories.",
-    "Model B was trained on synthetic (simulated) data and has no independent evaluation; its outputs are illustrative only.",
+    "The Hemolysis Risk Model was trained on a single retrospective dataset; its hold-out ROC-AUC is modest and results may not generalise to other laboratories.",
+    "The Sample Quality Model was trained on synthetic (simulated) data and has no independent evaluation; its outputs are illustrative only.",
     "Risk categories are configurable cut-offs chosen for demonstration and are not clinically validated.",
     "SHAP values describe how the model used each input, not causal effects. Demographic attributes are not interpreted as causes.",
 ]
@@ -73,7 +73,7 @@ def _shap_chart(expl):
 
 
 def _header(story, project_title, heading):
-    story.append(Paragraph("HemoGuard AI", S["title"]))
+    story.append(Paragraph("Hemolysis Analysis Report", S["title"]))
     story.append(Paragraph(f"{project_title}<br/>{heading} · Generated {datetime.now().strftime('%d %b %Y, %H:%M')}", S["sub"]))
 
 
@@ -89,7 +89,7 @@ def _footer(story):
 def _build(story) -> bytes:
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=16 * mm,
-                            title="HemoGuard AI Report", author="HemoGuard AI")
+                            title="Hemolysis Analysis Report", author="Hemolysis Analysis")
     doc.build(story)
     return buf.getvalue()
 
@@ -119,7 +119,7 @@ def prediction_report(rec: dict, notes: list[dict], project_title: str, recommen
             story.append(Paragraph(f"• <b>{o['label']}</b> ({o['rule']}): {o['text']}", S["p"]))
     else:
         story.append(Paragraph("No transparent handling rules were triggered for this record." if rec["model_type"] == "pre_analytical"
-                               else "Model A uses patient/encounter context only; collection-handling rules do not apply.", S["p"]))
+                               else "The Hemolysis Risk Model uses patient/encounter context only; collection-handling rules do not apply.", S["p"]))
     story.append(Paragraph("Review recommendation", S["h"]))
     story.append(Paragraph(recommendation, S["p"]))
     if rec.get("ai_summary"):

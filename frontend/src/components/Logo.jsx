@@ -14,9 +14,9 @@ export const Logo = ({ collapsed = false }) => (
     {!collapsed && (
       <div className="leading-tight">
         <div className="font-display text-[17px] font-semibold tracking-tight text-slate-900">
-          HemoGuard <span className="text-rose-600">AI</span>
+          Hemolysis Analysis
         </div>
-        <div className="text-[10.5px] text-slate-400">Sample quality intelligence</div>
+        <div className="text-[10.5px] text-slate-400">Blood sample quality assessment</div>
       </div>
     )}
   </div>

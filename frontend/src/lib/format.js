@@ -4,8 +4,8 @@ export const fmtDate = (iso) =>
   iso ? new Date(iso).toLocaleString(undefined, { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
 
 export const MODEL_NAMES = {
-  hemolysis: "Hemolysis Risk (Model A)",
-  pre_analytical: "Sample Quality (Model B)",
+  hemolysis: "Hemolysis Risk Model",
+  pre_analytical: "Sample Quality Model",
 };
 
 export const CATEGORY_STYLES = {

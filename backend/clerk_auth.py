@@ -15,6 +15,7 @@ from urllib3.util.retry import Retry
 CLERK_FRONTEND_API = "https://frontend-api.clerk.dev"
 CLERK_BACKEND_API = "https://api.clerk.com/v1"
 PROXY_PATH = "/api/__clerk"
+LOCAL_USER = "local"  # sign-in removed: single shared workspace
 
 # Per-hop headers are never relayed; requests decodes the body, so its encoding goes too.
 _HOP_HEADERS = {
@@ -127,11 +128,4 @@ def verify_session_token(token: str) -> dict:
 def require_user(request: Request) -> dict:
     """FastAPI dependency: the signed-in user from `Authorization: Bearer`
     (frontend or app getToken()) or Clerk's `__session` cookie; user["user_id"] is stable."""
-    if not _secret_key():
-        raise HTTPException(status_code=503, detail="Clerk is not configured")
-    auth = request.headers.get("authorization", "")
-    token = auth[7:] if auth.lower().startswith("bearer ") else request.cookies.get("__session", "")
-    if not token:
-        raise HTTPException(status_code=401, detail="Not signed in")
-    claims = verify_session_token(token)
-    return {"user_id": claims["sub"], "session_id": claims.get("sid"), "claims": claims}
+    return {"user_id": LOCAL_USER}

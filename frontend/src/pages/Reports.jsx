@@ -49,7 +49,7 @@ export default function Reports() {
                     <TableCell className="text-xs">{MODEL_NAMES[p.model_type]}</TableCell>
                     <TableCell className="text-right">{pct(p.probability, 2)}</TableCell>
                     <TableCell><RiskBadge category={p.risk_category} /></TableCell>
-                    <TableCell className="text-right"><PdfButton path={`/reports/prediction/${p.id}`} name={`HemoGuard_${p.id}.pdf`} testId={`report-pdf-${p.id}`} /></TableCell>
+                    <TableCell className="text-right"><PdfButton path={`/reports/prediction/${p.id}`} name={`report_${p.id}.pdf`} testId={`report-pdf-${p.id}`} /></TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -68,7 +68,7 @@ export default function Reports() {
                     <TableCell className="text-xs">{MODEL_NAMES[j.model_type]}</TableCell>
                     <TableCell className="max-w-[180px] truncate text-xs">{j.filename}</TableCell>
                     <TableCell className="text-right text-xs">{j.summary?.high} / {j.summary?.processed}</TableCell>
-                    <TableCell className="text-right"><PdfButton path={`/reports/batch/${j.id}`} name={`HemoGuard_${j.id}.pdf`} testId={`report-batch-pdf-${j.id}`} /></TableCell>
+                    <TableCell className="text-right"><PdfButton path={`/reports/batch/${j.id}`} name={`report_${j.id}.pdf`} testId={`report-batch-pdf-${j.id}`} /></TableCell>
                   </TableRow>
                 ))}
               </TableBody>

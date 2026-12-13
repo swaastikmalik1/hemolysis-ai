@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
-import { Navigate, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Show, UserButton, useAuth } from "@clerk/react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   Droplets, FileSpreadsheet, FileText, LayoutDashboard,
   Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck, Sparkles,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Logo } from "@/components/Logo";
-import { api, setTokenGetter } from "@/lib/api";
+import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 export const NAV = [
@@ -83,21 +82,13 @@ const Topbar = ({ onMenu }) => {
       </button>
       <div className="min-w-0 flex-1">
         <div className="truncate text-[13px] text-slate-400">
-          <span className="hidden sm:inline">HemoGuard AI / </span>
-          <span className="font-medium text-slate-800" data-testid="topbar-current-module">{current?.label || "HemoGuard AI"}</span>
+          <span className="font-medium text-slate-800" data-testid="topbar-current-module">{current?.label || "Overview"}</span>
         </div>
       </div>
       <StatusPill />
       <Clock />
-      <div data-testid="user-menu"><UserButton /></div>
     </header>
   );
-};
-
-const AuthBridge = () => {
-  const { getToken } = useAuth();
-  setTokenGetter(() => getToken());
-  return null;
 };
 
 export default function AppLayout() {
@@ -105,9 +96,6 @@ export default function AppLayout() {
   const [mobile, setMobile] = useState(false);
   return (
     <>
-      <Show when="signed-out"><Navigate to="/sign-in" replace /></Show>
-      <Show when="signed-in">
-        <AuthBridge />
         <div className="flex min-h-screen bg-slate-50/60">
           <aside className={cn("sticky top-0 hidden h-screen shrink-0 flex-col border-r border-slate-200/80 bg-white transition-[width] duration-300 lg:flex", collapsed ? "w-20" : "w-64")} data-testid="sidebar">
             <div className={cn("flex h-16 items-center border-b border-slate-100", collapsed ? "justify-center" : "px-5")}>
@@ -139,7 +127,6 @@ export default function AppLayout() {
             </main>
           </div>
         </div>
-      </Show>
     </>
   );
 }

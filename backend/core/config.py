@@ -15,8 +15,8 @@ PRE = "pre_analytical"
 MODEL_TYPES = (HEMO, PRE)
 
 MODEL_LABELS = {
-    HEMO: "Hemolysis Risk Prediction (Model A)",
-    PRE: "Pre-Analytical Sample Quality (Model B)",
+    HEMO: "Hemolysis Risk Model",
+    PRE: "Sample Quality Model",
 }
 
 DEFAULT_SETTINGS = {
@@ -38,7 +38,7 @@ DEFAULT_SETTINGS = {
 }
 
 DISCLAIMER = (
-    "HemoGuard AI is an academic research prototype. Model outputs are statistical estimates, not confirmed "
+    "This system is an academic research prototype. Model outputs are statistical estimates, not confirmed "
     "diagnoses. The system is not clinically validated, not FDA-approved and must not be used for real-world "
     "diagnostic or specimen-rejection decisions. Hemolysis can only be confirmed with a laboratory hemolysis "
     "index or another validated measurement."

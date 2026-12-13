@@ -20,7 +20,7 @@ async def prediction_pdf(pid: str, user: dict = Depends(require_user)):
     settings = await get_settings(user["user_id"])
     rec_text = rules.review_recommendation(rec["model_type"], rec["risk_category"], rec.get("observations", []))
     pdf = await asyncio.to_thread(reports.prediction_report, rec, notes, settings["project_title"], rec_text)
-    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="HemoGuard_{pid}.pdf"'})
+    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="report_{pid}.pdf"'})
 
 
 @router.get("/batch/{job_id}")
@@ -30,4 +30,4 @@ async def batch_pdf(job_id: str, user: dict = Depends(require_user)):
         raise HTTPException(404, "Completed batch not found")
     settings = await get_settings(user["user_id"])
     pdf = await asyncio.to_thread(reports.batch_report, job, settings["project_title"])
-    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="HemoGuard_{job_id}.pdf"'})
+    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="report_{job_id}.pdf"'})
