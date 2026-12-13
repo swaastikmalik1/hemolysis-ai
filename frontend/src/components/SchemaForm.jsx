@@ -7,7 +7,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
-import { InfoTip, Tag } from "@/components/common";
 import { cn } from "@/lib/utils";
 
 const BLANK = "__blank__";
@@ -89,8 +88,7 @@ export default function SchemaForm({ fields, values, onChange, errors }) {
         <div key={f.key} className="space-y-1.5">
           <Label className="flex items-center gap-1.5 text-[13px] font-medium text-slate-700">
             {f.label}
-            <InfoTip text={f.description} />
-            {f.sensitive && <Tag className="ml-auto">sensitive</Tag>}
+
           </Label>
           <Control f={f} value={values[f.key]} invalid={!!errors[f.key]} onChange={(v) => onChange({ ...values, [f.key]: v })} />
           {errors[f.key] && <p className="text-xs text-rose-600" data-testid={`${testId(f.key)}-error`}>{errors[f.key]}</p>}

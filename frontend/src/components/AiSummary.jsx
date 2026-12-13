@@ -37,8 +37,7 @@ export const AiSummary = ({ prediction, auto = false, enabled = true }) => {
       <div className="mb-3 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-slate-700" />
-          <span className="font-display text-sm font-medium text-slate-900">Plain-language summary</span>
-          <span className="rounded-md border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">AI-generated</span>
+          <span className="font-display text-sm font-medium text-slate-900">AI summary</span>
         </div>
         {enabled && (
           <Button size="sm" variant="outline" onClick={run} disabled={busy} data-testid="ai-summary-generate-btn" className="h-8 rounded-full text-xs">
@@ -49,11 +48,7 @@ export const AiSummary = ({ prediction, auto = false, enabled = true }) => {
       </div>
       {text ? (
         <p className="whitespace-pre-line text-sm leading-relaxed text-slate-700" data-testid="ai-summary-text">{text}</p>
-      ) : (
-        <p className="text-xs text-slate-500">
-          {enabled ? "Generate a short, cautious explanation of this output written by an AI model from the inputs, probability, SHAP values and rule observations." : "AI summaries are disabled in Settings."}
-        </p>
-      )}
+      ) : null}
     </div>
   );
 };
