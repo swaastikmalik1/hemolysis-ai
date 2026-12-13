@@ -32,23 +32,21 @@ const PdfButton = ({ path, name, testId }) => {
 export default function Reports() {
   const [openId, setOpenId] = useState(null);
   const preds = useApi("/predictions", { source: "single", page_size: 30 });
-  const jobs = useApi("/batch");
-  const done = (jobs.data || []).filter((j) => j.status === "completed");
   return (
     <>
       <PageHeader title="Reports" />
       <div className="space-y-6">
-        <Panel title="Individual prediction reports">
-          {preds.loading ? <Loading /> : preds.error ? <ErrorState message={preds.error} /> : !preds.data.items.length ? <EmptyState title="No individual predictions" /> : (
+        <Panel>
+          {preds.loading ? <Loading /> : preds.error ? <ErrorState message={preds.error} /> : !preds.data.items.length ? <EmptyState title="No reports yet" /> : (
             <Table data-testid="reports-predictions-table">
-              <TableHeader><TableRow><TableHead>Prediction</TableHead><TableHead>Created</TableHead><TableHead>Model</TableHead><TableHead className="text-right">Probability</TableHead><TableHead>Category</TableHead><TableHead /></TableRow></TableHeader>
+              <TableHeader><TableRow><TableHead>ID</TableHead><TableHead>Date</TableHead><TableHead>Model</TableHead><TableHead className="text-right">Risk</TableHead><TableHead>Category</TableHead><TableHead className="text-right">Report</TableHead></TableRow></TableHeader>
               <TableBody>
                 {preds.data.items.map((p) => (
                   <TableRow key={p.id} className="cursor-pointer" onClick={() => setOpenId(p.id)} data-testid={`report-row-${p.id}`}>
-                    <TableCell className="font-mono text-xs">{p.id}</TableCell>
-                    <TableCell className="text-xs text-slate-500">{fmtDate(p.created_at)}</TableCell>
-                    <TableCell className="text-xs">{MODEL_NAMES[p.model_type]}</TableCell>
-                    <TableCell className="text-right">{pct(p.probability, 2)}</TableCell>
+                    <TableCell>{p.id}</TableCell>
+                    <TableCell>{fmtDate(p.created_at)}</TableCell>
+                    <TableCell>{MODEL_NAMES[p.model_type]}</TableCell>
+                    <TableCell className="text-right">{pct(p.probability, 1)}</TableCell>
                     <TableCell><RiskBadge category={p.risk_category} /></TableCell>
                     <TableCell className="text-right" onClick={(e) => e.stopPropagation()}><PdfButton path={`/reports/prediction/${p.id}`} name={`report_${p.id}.pdf`} testId={`report-pdf-${p.id}`} /></TableCell>
                   </TableRow>
@@ -58,25 +56,6 @@ export default function Reports() {
           )}
         </Panel>
         <PredictionDetailDialog id={openId} onClose={() => setOpenId(null)} onChanged={preds.reload} />
-        <Panel title="Batch analysis reports">
-          {jobs.loading ? <Loading /> : !done.length ? <EmptyState title="No completed batches" /> : (
-            <Table data-testid="reports-batches-table">
-              <TableHeader><TableRow><TableHead>Batch</TableHead><TableHead>Created</TableHead><TableHead>Model</TableHead><TableHead>File</TableHead><TableHead className="text-right">High / processed</TableHead><TableHead /></TableRow></TableHeader>
-              <TableBody>
-                {done.map((j) => (
-                  <TableRow key={j.id}>
-                    <TableCell className="font-mono text-xs">{j.id}</TableCell>
-                    <TableCell className="text-xs text-slate-500">{fmtDate(j.created_at)}</TableCell>
-                    <TableCell className="text-xs">{MODEL_NAMES[j.model_type]}</TableCell>
-                    <TableCell className="max-w-[180px] truncate text-xs">{j.filename}</TableCell>
-                    <TableCell className="text-right text-xs">{j.summary?.high} / {j.summary?.processed}</TableCell>
-                    <TableCell className="text-right"><PdfButton path={`/reports/batch/${j.id}`} name={`report_${j.id}.pdf`} testId={`report-batch-pdf-${j.id}`} /></TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          )}
-        </Panel>
       </div>
     </>
   );

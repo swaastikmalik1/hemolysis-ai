@@ -95,41 +95,15 @@ def _build(story) -> bytes:
 
 
 def prediction_report(rec: dict, notes: list[dict], project_title: str, recommendation: str) -> bytes:
-    story = []
-    _header(story, project_title, "Individual Prediction Report")
     W = 174 * mm
-    summary = [["Prediction ID", rec["id"]], ["Date and time (UTC)", rec["created_at"][:19].replace("T", " ")],
-               ["Model used", MODEL_LABELS[rec["model_type"]]], ["Model version", rec["model_version"]["label"]],
-               ["Predicted probability", f"{rec['probability'] * 100:.2f}%"], ["Risk classification", rec["risk_category"]],
-               ["Decision threshold", f"{rec['threshold']:.4f}"],
-               ["Threshold-based prediction", "At/above threshold (flag)" if rec["predicted_label"] else "Below threshold"],
-               ["Review status", rec["review_status"]]]
-    story.append(Paragraph("Prediction summary", S["h"]))
+    story = [Paragraph("Prediction Report", S["title"]), Spacer(1, 6)]
+    summary = [["Prediction ID", rec["id"]], ["Date", rec["created_at"][:16].replace("T", " ")],
+               ["Model", MODEL_LABELS[rec["model_type"]]], ["Predicted risk", f"{rec['probability'] * 100:.1f}%"],
+               ["Risk category", rec["risk_category"]],
+               ["Result", "Above threshold" if rec["predicted_label"] else "Below threshold"]]
     story.append(_table(summary, [W * 0.35, W * 0.65], header=False))
-    story.append(Paragraph("Input parameters", S["h"]))
+    story.append(Paragraph("Inputs", S["h"]))
     story.append(_table([["Parameter", "Value"]] + [[LABELS.get(k, k), "—" if v is None else str(v)] for k, v in rec["inputs"].items()], [W * 0.5, W * 0.5]))
-    if rec.get("explanation"):
-        story.append(Paragraph("Explainability (SHAP)", S["h"]))
-        story.append(Paragraph(f"Baseline (expected model output): {rec['explanation']['base_value']:.4f}. Red bars raised the output, blue bars lowered it. "
-                               "* marks demographic attributes, shown for transparency only.", S["small"]))
-        story.append(_shap_chart(rec["explanation"]))
-    story.append(Paragraph("Potential risk factors (rule-based, general educational guidance)", S["h"]))
-    if rec.get("observations"):
-        for o in rec["observations"]:
-            story.append(Paragraph(f"• <b>{o['label']}</b> ({o['rule']}): {o['text']}", S["p"]))
-    else:
-        story.append(Paragraph("No transparent handling rules were triggered for this record." if rec["model_type"] == "pre_analytical"
-                               else "The Sample Quality Patterns model uses patient/encounter context only; collection-handling rules do not apply.", S["p"]))
-    story.append(Paragraph("Review recommendation", S["h"]))
-    story.append(Paragraph(recommendation, S["p"]))
-    if rec.get("ai_summary"):
-        story.append(Paragraph("AI-generated summary (labelled; may contain errors)", S["h"]))
-        story.append(Paragraph(rec["ai_summary"]["text"].replace("\n", "<br/>"), S["p"]))
-    if notes:
-        story.append(Paragraph("Review notes", S["h"]))
-        for n in notes:
-            story.append(Paragraph(f"• {n['created_at'][:16].replace('T', ' ')} — {n.get('author', 'Reviewer')}: {n['note']}", S["p"]))
-    _footer(story)
     return _build(story)
 
 
