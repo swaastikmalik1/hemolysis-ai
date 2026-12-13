@@ -10,7 +10,6 @@ import { api, errMsg } from "@/lib/api";
 
 export default function PredictionModule({ modelType, defaults, formTitle, formSubtitle, notice, submitLabel }) {
   const schema = useApi(`/models/${modelType}/schema`);
-  const settings = useApi("/settings");
   const [values, setValues] = useState(defaults);
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
@@ -64,9 +63,7 @@ export default function PredictionModule({ modelType, defaults, formTitle, formS
       </form>
       <div id="result-anchor" />
       {result && (
-        <PredictionResult key={result.id} result={result}
-          aiEnabled={modelType === "pre_analytical" && !!settings.data?.ai_summary_enabled}
-          aiAuto={!!settings.data?.ai_summary_auto} />
+<PredictionResult key={result.id} result={result} />
       )}
     </div>
   );

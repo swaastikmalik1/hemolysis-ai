@@ -2,7 +2,6 @@ import { Download, ListChecks } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Panel, RiskBadge } from "@/components/common";
-import { AiSummary } from "@/components/AiSummary";
 import { RiskGauge } from "@/charts/RiskGauge";
 import { ShapBar } from "@/charts/Shap";
 import { download, errMsg } from "@/lib/api";
@@ -38,7 +37,7 @@ export const Observations = ({ items }) => (
   </div>
 );
 
-export default function PredictionResult({ result, aiEnabled = false, aiAuto = false }) {
+export default function PredictionResult({ result }) {
   const expl = result.explanation;
   const pdf = async () => {
     try {
@@ -72,7 +71,6 @@ export default function PredictionResult({ result, aiEnabled = false, aiAuto = f
         </Panel>
       )}
 
-      {aiEnabled && <AiSummary prediction={result} auto={aiAuto} enabled={aiEnabled} />}
     </div>
   );
 }

@@ -6,7 +6,6 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Textarea } from "@/components/ui/textarea";
 import { ErrorState, Loading, Notice, RiskBadge, Tag } from "@/components/common";
 import { ConfirmButton } from "@/components/ConfirmButton";
-import { AiSummary } from "@/components/AiSummary";
 import { Observations } from "@/components/PredictionResult";
 import { ShapWaterfall } from "@/charts/Shap";
 import { useApi } from "@/hooks/useApi";
@@ -83,7 +82,6 @@ const Body = ({ id, onChanged, onDeleted }) => {
         <div><div className="eyebrow mb-2">SHAP explanation</div><ShapWaterfall explanation={data.explanation} /></div>
       ) : <Notice>Batch predictions store probabilities only; SHAP explanations are computed for individual predictions.</Notice>}
       <Observations items={data.observations || []} modelType={data.model_type} />
-      {data.model_type === "pre_analytical" && data.source === "single" && <AiSummary prediction={data} enabled />}
       <div className="rounded-xl border border-slate-200 p-5">
         <div className="eyebrow mb-3">Review notes</div>
         {data.notes.length === 0 && <p className="mb-3 text-sm text-slate-500">No notes yet.</p>}
