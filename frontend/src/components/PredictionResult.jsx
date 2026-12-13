@@ -22,7 +22,7 @@ export const Observations = ({ items, modelType }) => (
       <span className="font-display text-sm font-medium text-slate-900">Collection & handling observations</span>
     </div>
     {modelType === "hemolysis" ? (
-      <p className="text-sm text-slate-500">The Hemolysis Risk Model uses patient and encounter context only, so collection-handling rules do not apply. Use the Sample Quality module to review handling parameters.</p>
+      <p className="text-sm text-slate-500">The Sample Quality Patterns model uses patient and encounter context only, so collection-handling rules do not apply. Use the Sample Quality module to review handling parameters.</p>
     ) : items.length === 0 ? (
       <p className="text-sm text-slate-500" data-testid="no-observations">No transparent handling rules were triggered by these inputs.</p>
     ) : (

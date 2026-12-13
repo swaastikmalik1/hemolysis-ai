@@ -22,7 +22,7 @@ LINE = colors.HexColor("#E2E8F0")
 SOFT = colors.HexColor("#F8FAFC")
 
 LIMITATIONS = [
-    "The Hemolysis Risk Model was trained on a single retrospective dataset; its hold-out ROC-AUC is modest and results may not generalise to other laboratories.",
+    "The Sample Quality Patterns model was trained on a single retrospective dataset; its hold-out ROC-AUC is modest and results may not generalise to other laboratories.",
     "The Pre-Analytical Factors model was trained on synthetic (simulated) data and has no independent evaluation; its outputs are illustrative only.",
     "Risk categories are configurable cut-offs chosen for demonstration and are not clinically validated.",
     "SHAP values describe how the model used each input, not causal effects. Demographic attributes are not interpreted as causes.",
@@ -119,7 +119,7 @@ def prediction_report(rec: dict, notes: list[dict], project_title: str, recommen
             story.append(Paragraph(f"• <b>{o['label']}</b> ({o['rule']}): {o['text']}", S["p"]))
     else:
         story.append(Paragraph("No transparent handling rules were triggered for this record." if rec["model_type"] == "pre_analytical"
-                               else "The Hemolysis Risk Model uses patient/encounter context only; collection-handling rules do not apply.", S["p"]))
+                               else "The Sample Quality Patterns model uses patient/encounter context only; collection-handling rules do not apply.", S["p"]))
     story.append(Paragraph("Review recommendation", S["h"]))
     story.append(Paragraph(recommendation, S["p"]))
     if rec.get("ai_summary"):
