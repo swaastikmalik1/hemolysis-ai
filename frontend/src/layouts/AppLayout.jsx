@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
-  Droplets, FileSpreadsheet, FileText, LayoutDashboard,
-  Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck, Sparkles,
+  Droplets, FileText, LayoutDashboard,
+  Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Logo } from "@/components/Logo";
@@ -13,8 +13,6 @@ export const NAV = [
   { to: "/", label: "Overview", icon: LayoutDashboard, id: "overview" },
   { to: "/predict", label: "Recollection", icon: Droplets, id: "prediction" },
   { to: "/quality", label: "Sample Quality Assessment", icon: ShieldCheck, id: "quality" },
-  { to: "/batch", label: "Batch Analysis", icon: FileSpreadsheet, id: "batch" },
-  { to: "/xai", label: "Explainable AI", icon: Sparkles, id: "xai" },
   { to: "/reports", label: "Reports", icon: FileText, id: "reports" },
 ];
 

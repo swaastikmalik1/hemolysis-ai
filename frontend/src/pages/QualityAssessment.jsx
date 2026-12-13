@@ -9,16 +9,11 @@ const DEFAULTS = {
 export default function QualityAssessment() {
   return (
     <>
-      <PageHeader
-        eyebrow="Module B · Pre-analytical sample quality"
-        title="Sample Quality Assessment"
-        description="Assesses collection and handling parameters with the pre-analytical model, and highlights parameters that may warrant laboratory review."
-      />
+      <PageHeader title="Sample Quality Assessment" />
       <PredictionModule
         modelType="pre_analytical"
         defaults={DEFAULTS}
         formTitle="Collection & handling parameters"
-        formSubtitle="Inputs match pre_analytical_model.py (9 features). Categories come from the training dataset."
         submitLabel="Assess sample quality"
       />
     </>
