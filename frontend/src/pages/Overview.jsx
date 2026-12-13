@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PredictionDetailDialog from "@/components/PredictionDetailDialog";
-import { Activity, AlertOctagon, CheckCircle2, ClipboardList, Droplets, Gauge, RefreshCcw } from "lucide-react";
+import { Activity, AlertOctagon, CheckCircle2, Droplets, Gauge, RefreshCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { EmptyState, ErrorState, Loading, PageHeader, Panel, RiskBadge, StatCard, Tag } from "@/components/common";
-import { RiskDonut, StackedCategoryBar, TrendChart, ValueBar } from "@/charts/Charts";
+import { RiskDonut, TrendChart } from "@/charts/Charts";
 import { useApi } from "@/hooks/useApi";
 import { MODEL_NAMES, fmtDate, pct } from "@/lib/format";
 
@@ -43,45 +43,28 @@ export default function Overview() {
   return (
     <>
       <PageHeader
-        eyebrow="Overview"
-        title="Laboratory quality overview"
+        title="Overview"
         actions={<Button variant="outline" className="rounded-full" onClick={reload} data-testid="overview-refresh-btn"><RefreshCcw className="mr-2 h-4 w-4" />Refresh</Button>}
       />
       {empty ? (
         <Panel>
           <EmptyState icon={Droplets} title="No predictions yet" testId="overview-empty-state"
-            description="Run your first assessment to populate the dashboard. Every prediction is stored with its inputs, threshold and model version."
-            action={<div className="flex flex-wrap justify-center gap-2">
-              <Button className="rounded-full bg-slate-900" onClick={() => navigate("/predict")} data-testid="run-first-prediction-btn">Run first hemolysis prediction</Button>
-              <Button variant="outline" className="rounded-full" onClick={() => navigate("/quality")}>Assess sample quality</Button>
-            </div>} />
+            description="Run a sample quality assessment to see results here."
+            action={<Button className="rounded-full bg-slate-900" onClick={() => navigate("/quality")} data-testid="run-first-prediction-btn">Assess sample quality</Button>} />
         </Panel>
       ) : (
         <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
-            <StatCard label="Samples analyzed" value={data.total} icon={Activity} hint={`${data.by_model.hemolysis} Model A · ${data.by_model.pre_analytical} Model B`} testId="kpi-total-samples" />
-            <StatCard label="High-risk samples" value={data.high} icon={AlertOctagon} accent hint="At or above decision threshold" testId="kpi-high-risk" />
-            <StatCard label="Low-risk samples" value={data.low} icon={CheckCircle2} hint={`${data.moderate} moderate`} testId="kpi-low-risk" />
-            <StatCard label="Average predicted risk" value={pct(data.avg_probability, 1)} icon={Gauge} hint="Mean model probability" testId="kpi-avg-risk" />
-            <StatCard label="Flagged for review" value={data.flagged_for_review} icon={ClipboardList} hint={`${data.reviewed} reviewed`} testId="kpi-flagged-review" />
-            <StatCard label="Recollection risk indicator" value={pct(data.recollection_indicator, 1)} icon={RefreshCcw} accent
-              hint={data.redraw_exposure ? `Est. redraw exposure ${data.redraw_exposure.amount.toFixed(0)} (redraw_costs.csv)` : "Share of high-risk records"} testId="kpi-recollection-indicator" />
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard label="Samples analyzed" value={data.total} icon={Activity} testId="kpi-total-samples" />
+            <StatCard label="High-risk samples" value={data.high} icon={AlertOctagon} accent testId="kpi-high-risk" />
+            <StatCard label="Low-risk samples" value={data.low} icon={CheckCircle2} testId="kpi-low-risk" />
+            <StatCard label="Average predicted risk" value={pct(data.avg_probability, 1)} icon={Gauge} testId="kpi-avg-risk" />
           </div>
           <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
-            <Panel title="Hemolysis risk distribution" subtitle="Records by configurable risk category"><RiskDonut data={data.distribution} /></Panel>
-            <Panel title="Risk trend" subtitle="Predictions per day, high-risk count and average probability"><TrendChart data={data.trend} /></Panel>
+            <Panel title="Risk distribution"><RiskDonut data={data.distribution} /></Panel>
+            <Panel title="Risk trend"><TrendChart data={data.trend} /></Panel>
           </div>
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Panel title="Risk by specimen type" subtitle="Model A records">
-              {data.by_specimen.length ? <StackedCategoryBar data={data.by_specimen} testId="risk-by-specimen-chart" /> : <EmptyState title="No Model A records" description="Run a hemolysis prediction to compare specimen types." />}
-            </Panel>
-            <Panel title="Pre-analytical risk factors" subtitle="Share of Model B records triggering each transparent handling rule">
-              {data.pre_factors.length ? (
-                <ValueBar data={data.pre_factors.map((f) => ({ ...f, category: f.label }))} dataKey="share" name="Share of records" color="#E11D48" format={(v) => pct(v, 0)} testId="pre-factors-chart" />
-              ) : <EmptyState title="No Model B records" description="Assess a sample's collection parameters to see factor prevalence." />}
-            </Panel>
-          </div>
-          <Panel title="Prediction activity" subtitle="Most recent records — click a row for details">
+          <Panel title="Recent predictions">
             <RecentTable rows={data.recent} onOpen={setOpenId} />
           </Panel>
           <PredictionDetailDialog id={openId} onClose={() => setOpenId(null)} onChanged={reload} />
